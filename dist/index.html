@@ -1,0 +1,2500 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>四国军棋</title>
+<meta name="claude:search" content="四国军棋（陆战棋）人机对战游戏。可选四人 2v2 十字棋盘或双人棋盘，暗棋、双明、全明三种明暗模式，四档 AI 难度；开局前可自由布阵，对局中有推断标记、提示、悔棋和复盘。画面是军绿帆布上的白搪瓷蓝边棋盘和四色搪瓷棋子。Luzhanqi / Siguo Junqi, four-player army chess against AI.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+/* 标题与棋子字体：站酷庆科黄油体子集。Copyright 2018 The ZCOOL QingKe HuangYou Project Authors (https://www.github.com/googlefonts/zcool-qingke-huangyou)，SIL Open Font License 1.1：http://scripts.sil.org/OFL */
+@font-face{font-family:"JQ Title";src:url(data:font/woff2;base64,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) format("woff2");font-display:block}
+:root{color-scheme:light;
+  --canvas:#67643f;--canvas2:#56532f;--on:#fffdee;--on2:#e6e2c4;--hair:#ffffff2e;
+  --enamel:#f6f6f0;--ink:#22221b;--ink2:#5b5a4b;--rim:#1f4794;--rimd:#132f68;--red:#c6301d;--redd:#8c1c0e;
+  --line:#97988a;--rail:#2a2a25;--gap:#fdfdf8;--mid:#e7e6da;--camp:#1f4794;
+  --t0:#f6d7ce;--t1:#d3def2;--t2:#f9e9b8;--t3:#cfe6d8;--sh:#00000030;--veil:#1f1e10b3}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;
+  --canvas:#24241a;--canvas2:#191911;--on:#f1eedb;--on2:#bab69c;--hair:#ffffff1f;
+  --enamel:#34362f;--ink:#efedde;--ink2:#b0ad98;--rim:#3d66bd;--rimd:#1b3872;--red:#d23e2a;--redd:#8c1c0e;
+  --line:#767869;--rail:#dcdacb;--gap:#3b3d35;--mid:#3f4138;--camp:#8fb0f0;
+  --t0:#4d2c26;--t1:#283652;--t2:#4b3f1f;--t3:#234334;--sh:#00000066;--veil:#0b0b06c4}}
+:root[data-theme=dark]{color-scheme:dark;
+  --canvas:#24241a;--canvas2:#191911;--on:#f1eedb;--on2:#bab69c;--hair:#ffffff1f;
+  --enamel:#34362f;--ink:#efedde;--ink2:#b0ad98;--rim:#3d66bd;--rimd:#1b3872;--red:#d23e2a;--redd:#8c1c0e;
+  --line:#767869;--rail:#dcdacb;--gap:#3b3d35;--mid:#3f4138;--camp:#8fb0f0;
+  --t0:#4d2c26;--t1:#283652;--t2:#4b3f1f;--t3:#234334;--sh:#00000066;--veil:#0b0b06c4}
+:root{--c0:#c6301d;--d0:#861a0c;--l0:#e8634c;--k0:#fff8ee;
+  --c1:#22529f;--d1:#12316a;--l1:#5183d3;--k1:#f3f7ff;
+  --c2:#e2a30a;--d2:#a06f00;--l2:#f8cd55;--k2:#2b1d00;
+  --c3:#1d7a53;--d3:#0d4c31;--l3:#46a77c;--k3:#f1fff7;
+  --title:"JQ Title","PingFang SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{height:100%}
+body{margin:0;min-height:100%;color:var(--on);font:16px/1.55 "PingFang SC","HarmonyOS Sans SC","Microsoft YaHei","Noto Sans SC","Noto Sans CJK SC","WenQuanYi Zen Hei",system-ui,sans-serif;
+  background:repeating-linear-gradient(0deg,#0000 0 2px,#00000014 2px 3px),repeating-linear-gradient(90deg,#0000 0 2px,#ffffff0b 2px 3px),var(--canvas);overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:disabled{cursor:default;opacity:.45}
+:focus-visible{outline:3px solid #ffd84d;outline-offset:2px}
+h1,h2,p{margin:0}
+
+/* ---- 版面 ---- */
+#app{display:grid;grid-template-columns:minmax(0,1fr) 348px;gap:0 20px;height:100dvh;min-height:480px;padding:14px 20px 14px 14px}
+#table{display:grid;place-items:center;overflow:hidden;position:relative}
+#side{display:flex;flex-direction:column;gap:14px;overflow:hidden auto;scrollbar-width:thin;padding-bottom:5px}
+.setup #set{display:contents}
+#board{position:relative;aspect-ratio:var(--ar,1);width:min(100%,calc((100dvh - 28px)*var(--ar,1)))}
+#board svg{display:block;width:100%;height:100%;overflow:visible;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:pan-y}
+#board.zoomed svg{touch-action:none}
+#board.zoomed,#board.setup{overflow:hidden;border-radius:14px}
+#sign{display:flex;align-items:center;gap:10px;background:var(--enamel);color:var(--red);border-radius:12px;padding:9px 12px 9px 16px;box-shadow:inset 0 0 0 4px var(--rim),inset 0 0 0 5.5px #ffffff80,0 4px 0 var(--sh)}
+#sign h1{font:400 42px/1 var(--title);letter-spacing:.03em;flex:1;padding-top:3px}
+.ico{width:44px;height:44px;border:0;background:none;border-radius:10px;display:grid;place-items:center;color:var(--ink)}
+.ico:hover{background:#00000012}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* ---- 控件 ---- */
+.f{display:grid;gap:7px}
+.f>span,.f>div>span{font-size:15px;color:var(--on)}
+.seg{display:flex;background:var(--canvas2);border-radius:11px;padding:3px;gap:3px}
+.seg button{flex:1;border:0;background:none;color:var(--on);border-radius:8px;min-height:44px;padding:4px 6px;font-size:16px;line-height:1.2}
+.seg button:hover{background:var(--hair)}
+.seg button[aria-pressed=true]{background:var(--enamel);color:var(--ink);box-shadow:inset 0 0 0 2.5px var(--rim),0 2px 0 var(--sh);font-weight:600}
+.note{font-size:14px;color:var(--on2);line-height:1.45}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{border:1.5px solid var(--hair);background:var(--canvas2);color:var(--on);border-radius:8px;min-height:44px;padding:4px 11px;font-size:15px}
+.chips button:hover{border-color:var(--on2)}
+.chips button.on{border-color:var(--on);background:var(--hair)}
+.go{border:0;border-radius:12px;min-height:58px;background:var(--red);color:#fff8ee;font:400 29px/1 var(--title);letter-spacing:.12em;box-shadow:inset 0 2px 0 #ffffff66,inset 0 -5px 0 var(--redd),0 4px 0 var(--sh)}
+#goBox{display:flex;gap:8px;position:sticky;bottom:5px;z-index:2}#goBox .go{flex:1}
+.go:hover{filter:brightness(1.07)}
+.go:active{transform:translateY(2px);box-shadow:inset 0 2px 0 #ffffff40,inset 0 -3px 0 var(--redd),0 2px 0 var(--sh)}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.btn{border:0;border-radius:10px;min-height:46px;background:var(--enamel);color:var(--ink);font-size:16px;display:flex;align-items:center;justify-content:center;gap:7px;padding:4px 10px;box-shadow:inset 0 0 0 2px var(--rim),0 3px 0 var(--sh)}
+.btn:hover:not(:disabled){filter:brightness(1.05)}
+.btn:active:not(:disabled){transform:translateY(1px)}
+
+/* ---- 对局侧栏 ---- */
+#say{background:var(--enamel);color:var(--ink);border-radius:12px;padding:12px 16px;box-shadow:inset 0 0 0 2.5px var(--rim),0 3px 0 var(--sh);display:grid;gap:2px}
+#say b{font:400 25px/1.15 var(--title);display:flex;align-items:center;gap:9px}
+#say b::before{content:"";width:17px;height:17px;border-radius:5px;background:var(--dot,var(--c0));flex:none}
+#say span{font-size:15px;color:var(--ink2);min-height:23px}
+#force{display:grid;grid-template-columns:repeat(12,1fr);gap:3px}
+#force i{font:400 19px/1 var(--title);text-align:center;color:var(--k0);background:var(--c0);border-radius:5px;padding:6px 0 4px;position:relative}
+#force i small{display:block;font:600 13px/1.2 system-ui,sans-serif;opacity:.95}
+#force i.dead{background:var(--canvas2);color:var(--on2)}
+#logbox{flex:1;min-height:150px;display:flex;flex-direction:column;gap:6px}
+#logbox h2,.f h2{font:400 21px/1.2 var(--title)}
+#log{flex:1;overflow:auto;margin:0;padding:0;list-style:none;font-size:15px;line-height:1.4;scrollbar-width:thin}
+#log li{border-top:1px solid var(--hair)}
+#log button{display:flex;gap:9px;width:100%;text-align:left;background:none;border:0;padding:7px 4px;align-items:baseline}
+#log button:hover{background:var(--hair)}
+#log em{font-style:normal;color:var(--on2);font-size:13px;width:26px;text-align:right;flex:none;font-variant-numeric:tabular-nums}
+#log .key{font-weight:700}
+#log u{text-decoration:none;font-weight:600}
+.empty{color:var(--on2);font-size:15px}
+
+/* ---- 席位牌 ---- */
+.seat{position:absolute;width:32%;padding:.5em .7em;border-radius:10px;font-size:clamp(13px,2.05cqw,18px);line-height:1.3;display:grid;gap:.25em;transition:opacity .25s;color:var(--on)}
+#board{container-type:inline-size}
+.seat b{font:400 1.45em/1.1 var(--title);display:flex;align-items:center;gap:.35em}
+.seat b::before{content:"";width:.72em;height:.72em;border-radius:.2em;background:var(--dot);box-shadow:0 0 0 .1em #ffffffa0;flex:none}
+.seat .n{color:var(--on2)}
+.seat .pips{display:grid;grid-template-columns:repeat(13,1fr);gap:2px;max-width:11em}
+.seat .pips i{aspect-ratio:1.25;border-radius:2px;background:var(--dot)}
+.seat .pips i.x{background:var(--canvas2)}
+.seat.act{background:var(--hair);box-shadow:inset 0 0 0 2px var(--on)}
+.seat.out{opacity:.5}
+.b4 .seat.s0{right:1%;bottom:1%}.b4 .seat.s1{right:1%;top:1%}.b4 .seat.s2{left:1%;top:1%}.b4 .seat.s3{left:1%;bottom:1%}
+.zoomed .seat,.setup .seat{opacity:0;pointer-events:none}
+#zoom{display:none}#zoom[aria-pressed=true]{background:var(--rim);color:#fff}#zoom[aria-pressed=true] .v{display:none}
+#seats2{display:grid;gap:8px}#seats2:empty{display:none}
+#seats2 .seat{position:static;width:auto;font-size:16px}
+
+/* ---- 棋盘 ---- */
+.plate{fill:var(--enamel);stroke:var(--rim);stroke-width:9}
+.plate2{fill:none;stroke:#ffffff8c;stroke-width:1.6}
+.plate0{fill:var(--sh)}
+.road{stroke:var(--line);stroke-width:1.7;fill:none}
+.r1{stroke:var(--rail);stroke-width:6.4;fill:none}
+.r2{stroke:var(--gap);stroke-width:3.6;fill:none;stroke-dasharray:8 8}
+.stn{fill:var(--enamel);stroke:var(--rail);stroke-width:1.5}
+.cmp{fill:var(--enamel);stroke:var(--camp);stroke-width:2.4}
+.cmp2{fill:none;stroke:var(--camp);stroke-width:.9}
+.cmt{fill:var(--camp);font:400 15px var(--title);text-anchor:middle}
+.hq{fill:var(--enamel);stroke-width:2.6}
+.man{cursor:pointer}
+.man .sd{fill:var(--sh)}
+.man text{text-anchor:middle;font-family:var(--title);pointer-events:none}
+.man .fr{fill:none;stroke-width:1.1;opacity:.75;display:none}.man.dn .fr{display:block}
+.man .mv{display:none}.man.dn.moved .mv{display:block}
+.man.guess text{opacity:.92}
+.mini .t2{display:none}.t1{display:none}.mini .t1{display:block}
+.man.sel .lift{transform:translateY(-4px)}
+.man .lift{transition:transform .12s}
+.man.dim{opacity:.38}
+.aim{fill:#ffffff;stroke:var(--red);stroke-width:2.5}
+.hit{fill:none;stroke:var(--red);stroke-width:3.2}
+.ring{fill:none;stroke:#ffd21f;stroke-width:3.4}
+.trail{fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;opacity:.62}
+.spot{fill:none;stroke-width:3}
+.tip{fill:none;stroke:#e0a100;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 10}
+.boom{fill:none;stroke-width:4}
+
+/* ---- 浮层 ---- */
+#flash{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--red);color:#fff8ee;font:400 clamp(20px,4.6cqw,34px)/1.2 var(--title);padding:.4em .9em .45em;border-radius:12px;text-align:center;box-shadow:inset 0 0 0 3px #ffffffb0,0 6px 0 var(--sh);pointer-events:none;opacity:0;transition:opacity .2s;width:max-content;max-width:88%}
+#flash.on{opacity:1}
+/* 布阵提示：贴在我方前线正上方，不挡点按 */
+#tip{position:absolute;left:50%;top:1.5%;transform:translateX(-50%);background:var(--rim);color:#fff;border-radius:99px;padding:5px 16px;font-size:clamp(14px,3.2cqw,18px);font-weight:600;line-height:1.4;white-space:nowrap;box-shadow:inset 0 0 0 1.5px #ffffffb0,0 3px 0 var(--sh);pointer-events:none}
+.b2 #tip{top:50%;transform:translate(-50%,-50%)}
+#app:not(.setup) #tip{display:none}
+dialog{border:0;border-radius:16px;padding:22px 24px;max-width:min(560px,calc(100vw - 32px));width:100%;max-height:calc(100dvh - 40px);background:var(--enamel);color:var(--ink);box-shadow:inset 0 0 0 4px var(--rim),0 10px 0 #0003;font-size:16px}
+dialog::backdrop{background:var(--veil)}
+dialog h2{font:400 31px/1.1 var(--title);color:var(--red);margin-bottom:10px}
+dialog h3{font:400 20px/1.2 var(--title);margin:16px 0 4px}
+dialog p,dialog li{line-height:1.6}
+dialog ul{margin:0;padding-left:1.2em}
+dialog .row{margin-top:18px}
+dialog .seg{background:#00000018}
+dialog .seg button{color:var(--ink)}
+dialog .f>span,dialog .f>div>span{color:var(--ink)}
+.order{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}
+.order span{background:var(--c0);color:var(--k0);border-radius:6px;font:400 18px/1 var(--title);padding:7px 7px 5px}
+#stat{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 0}
+#stat div{text-align:center}#stat b{display:block;font:400 30px/1.1 var(--title)}#stat span{font-size:14px;color:var(--ink2)}
+#endR{margin-top:12px;text-align:center;font-size:15px;color:var(--ink2)}#endR:empty{display:none}
+#info{position:absolute;z-index:3;width:min(272px,92%);background:var(--enamel);color:var(--ink);border-radius:12px;padding:12px 14px;box-shadow:inset 0 0 0 2.5px var(--rim),0 5px 0 var(--sh);font-size:15px;display:grid;gap:8px}
+#info b{font:400 20px/1.2 var(--title)}
+#info .odds{display:grid;gap:3px}
+#info .odds div{display:grid;grid-template-columns:2.6em 1fr 3em;gap:7px;align-items:center;font-size:14px;line-height:1.3}
+#info .odds i{height:9px;border-radius:3px;background:var(--dot);min-width:2px}
+#info .odds em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+#marks{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+#marks button{border:0;border-radius:6px;min-height:34px;background:#00000014;font:400 18px/1 var(--title);padding:3px 0 0}
+#marks button.on{background:var(--dot);color:#fff}
+#replay{display:grid;gap:10px}
+#replay input{width:100%;accent-color:var(--red);height:32px;margin:0}
+#more summary{list-style:none}
+
+@media(max-width:899px) and (orientation:portrait),(max-width:599px){ /* 竖屏：上下排 */
+  #app{display:flex;flex-direction:column;height:auto;min-height:0;padding:10px 12px 18px;gap:12px}
+  #table,#side{overflow:visible}
+  #side{display:contents}
+  #sign{order:-3;padding:6px 6px 6px 14px}#sign h1{font-size:32px}
+  #say{order:-2;padding:9px 14px}
+  #table{order:-1}
+  #board{width:min(100%,calc((100dvh - 226px)*var(--ar,1)))}
+  #goBox{bottom:10px}
+  #logbox{min-height:0;flex:none}#log{max-height:300px}
+  .four:not(.setup) #zoom{display:grid}
+  #acts,#replay{order:-1}
+  #seats2{display:flex;gap:8px}
+  #seats2 .seat{flex:1;font-size:14px}#seats2 .pips{max-width:none}
+}
+@media(max-height:500px) and (min-width:600px){ /* 手机横屏：棋盘在左，面板在右 */
+  #app{grid-template-columns:minmax(0,1fr) 300px;gap:0 12px;min-height:300px;padding:8px}
+  #board{width:min(100%,calc((100dvh - 16px)*var(--ar,1)))}
+  .four:not(.setup) #zoom{display:grid}
+}
+@media(min-width:900px) and (min-height:501px) and (max-height:800px){ /* 矮窗口收紧间距，让设置尽量一屏放下 */
+  #side{gap:10px}#set .f{gap:5px}
+  #sign{padding-block:5px}#sign h1{font-size:36px}
+  #set .seg button{min-height:38px}#set .chips button{min-height:36px;padding-block:2px}
+  .go{min-height:52px}
+  #logbox{min-height:80px}
+}
+@media(max-width:480px){.seat .pips{display:none}.seat{padding:.3em .4em}#app{padding-inline:8px}#sign,#say{margin-inline:4px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div id="app" class="setup">
+  <div id="table">
+    <div id="board" class="b4">
+      <svg id="svg" role="application" aria-label="军棋棋盘"><g id="land"></g><g id="under"></g><g id="men"></g><g id="over"></g></svg>
+      <div id="seats"></div>
+      <div id="info" hidden></div>
+      <div id="flash" role="status"></div>
+      <div id="tip"></div>
+    </div>
+  </div>
+  <div id="side">
+    <header id="sign">
+      <h1>四国军棋</h1>
+      <button class="ico" id="zoom" aria-label="放大棋盘"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5M8.5 11h5"/><path class="v" d="M11 8.5v5"/></svg></button>
+      <button class="ico" id="bRules" aria-label="规则"><svg class="i" viewBox="0 0 24 24"><path d="M12 6c-2-1.6-4.8-2-8-2v14c3.2 0 6 .4 8 2 2-1.6 4.8-2 8-2V4c-3.2 0-6 .4-8 2zM12 6v14"/></svg></button>
+      <button class="ico" id="bOpts" aria-label="选项"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h3M13 17h7"/><circle cx="16" cy="7" r="2.6"/><circle cx="10" cy="17" r="2.6"/></svg></button>
+    </header>
+
+    <section id="set" class="f" style="gap:15px">
+      <div class="f"><span>棋盘</span><div class="seg" id="oNp"></div></div>
+      <div class="f"><span>明暗</span><div class="seg" id="oVis"></div><p class="note" id="visNote"></p></div>
+      <div class="f"><span>对手难度</span><div class="seg" id="oFoe"></div><p class="note" id="foeNote" hidden></p></div>
+      <div class="f" id="allyBox"><span>盟友水平</span><div class="seg" id="oAlly"></div></div>
+      <div class="f"><span>现成阵型（选好还能在棋盘上再改）</span><div class="chips" id="oForm"></div></div>
+      <div id="goBox"><button class="btn" id="bResume" hidden>继续上一局</button><button class="go" id="bGo">开战</button></div>
+      <button class="btn" id="bApp" hidden>装成桌面应用</button>
+    </section>
+
+    <section id="say" hidden><b id="sayA"></b><span id="sayB"></span></section>
+    <div id="seats2"></div>
+    <section id="play" hidden style="display:contents">
+      <div class="row" id="acts">
+        <button class="btn" id="bHint"><svg class="i" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.300 1.100 2.200h5c.1-.9.5-1.700 1.100-2.200A6 6 0 0 0 12 3z"/></svg>提示</button>
+        <button class="btn" id="bUndo"><svg class="i" viewBox="0 0 24 24"><path d="M8 5L4 9l4 4M4 9h10a5.500 5.500 0 0 1 0 11H9"/></svg>悔棋</button>
+        <button class="btn" id="bQuit"><svg class="i" viewBox="0 0 24 24"><path d="M6 21V4M6 4c4-2 7 2 12 0v9c-5 2-8-2-12 0"/></svg>结束</button>
+      </div>
+      <div id="replay" hidden>
+        <input type="range" id="rBar" min="0" value="0" aria-label="复盘进度">
+        <div class="row">
+          <button class="btn" id="rPrev">上一步</button><button class="btn" id="rPlay">播放</button><button class="btn" id="rNext">下一步</button>
+        </div>
+        <div class="row"><button class="btn" id="rExit">再来一局</button></div>
+      </div>
+      <div class="f" id="forceBox"><span>我方兵力</span><div id="force"></div></div>
+      <div id="logbox"><h2>战报</h2><ol id="log"></ol></div>
+    </section>
+  </div>
+</div>
+<div id="live" aria-live="polite" style="position:absolute;top:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
+
+<dialog id="dRules">
+  <h2>规则速查</h2>
+  <p>扛下敌方军旗，或让敌方无子可动，该方全军出局。四人局对家为盟友，两家敌人都出局即获胜。逆时针轮流走子。</p>
+  <h3>谁吃谁</h3>
+  <div class="order" id="order"></div>
+  <ul>
+    <li>大吃小，同级同归于尽；攻方胜则占据该格。</li>
+    <li>炸弹碰任何棋子都同归于尽。</li>
+    <li>地雷、军旗不能动。只有工兵能挖雷，炸弹可与地雷同归于尽，其他棋子撞雷阵亡，雷留在原地。</li>
+    <li>司令阵亡，该方军旗亮出给所有人看。</li>
+  </ul>
+  <h3>怎么走</h3>
+  <ul>
+    <li>细线是公路，一次走一步。黑白相间的是铁路，前方无阻可一直走，四角弯轨算直行；工兵在铁路上能任意拐弯。</li>
+    <li>圆圈是行营，里面的棋子不能被攻击。底线两个大本营进去就不能再动。</li>
+    <li>双人棋盘的两军之间只有左、中、右三条通路。</li>
+  </ul>
+  <h3>布阵</h3>
+  <ul>
+    <li>开战前，在棋盘上点两枚棋子就能互换位置，变淡的不能换过去。摆好可以存为我的阵型。</li>
+    <li>军旗放大本营；地雷放最后两排；炸弹不能放第一排；行营开局留空。</li>
+  </ul>
+  <h3>明暗与和棋</h3>
+  <ul>
+    <li>暗棋只看得见自己的子；双明时盟友之间互见；全明时所有棋子亮开。看不见的棋子相碰只报胜负，不报兵种。AI 与你看到的信息规则相同，不会偷看。</li>
+    <li>连续 31 回合无人碰子判和。</li>
+  </ul>
+  <div class="row"><button class="btn" data-close>知道了</button></div>
+</dialog>
+<dialog id="dOpts">
+  <h2>选项</h2>
+  <div class="f" style="gap:14px">
+    <div class="f"><span>AI 落子速度</span><div class="seg" id="oSpeed"></div></div>
+    <div class="f"><span>推断标记（根据战报标出暗子的可能范围）</span><div class="seg" id="oInfer"></div></div>
+    <div class="f"><span>音效</span><div class="seg" id="oSound"></div></div>
+  </div>
+  <div class="row"><button class="btn" data-close>完成</button></div>
+</dialog>
+<dialog id="dAsk"><h2 id="askT"></h2><p id="askP"></p><div class="row" id="askB"></div></dialog>
+<dialog id="dEnd"><h2 id="endT"></h2><p id="endP"></p><div id="stat"></div><p id="endR"></p>
+  <div class="row"><button class="btn" id="eReplay">复盘</button><button class="btn" id="eAgain">再来一局</button></div></dialog>
+
+<script id="s-engine">
+/* 四国军棋 · 规则引擎
+ * 只负责规则：棋盘、走法、碰子、胜负、每一方能看到什么。不含任何界面或 AI 代码。
+ * 浏览器里挂到 globalThis.JQ，Node 里同样可用（测试、自对弈）。
+ */
+(function (root) {
+  'use strict';
+
+  // ---------------------------------------------------------------- 棋子
+  // 数值即大小：工兵 3 < 排长 4 < … < 司令 11；军旗、地雷、炸弹另行判定
+  const FLAG = 0, MINE = 1, BOMB = 2, ENG = 3, PAI = 4, LIAN = 5, YING = 6,
+    TUAN = 7, LV = 8, SHI = 9, JUN = 10, SI = 11;
+  const NAMES = ['军旗', '地雷', '炸弹', '工兵', '排长', '连长', '营长', '团长', '旅长', '师长', '军长', '司令'];
+  const CHARS = ['旗', '雷', '炸', '工', '排', '连', '营', '团', '旅', '师', '军', '司'];
+  const COUNTS = [1, 3, 2, 3, 3, 3, 2, 2, 2, 2, 1, 1];
+  const PER = 25; // 每方 25 子
+
+  // 碰子结果：1 攻方胜  2 攻方亡  3 同归于尽
+  const WIN = 1, LOSE = 2, BOTH = 3;
+  function battle(a, d) {
+    if (d === FLAG) return a === BOMB ? BOTH : WIN;
+    if (a === BOMB || d === BOMB) return BOTH;
+    if (d === MINE) return a === ENG ? WIN : LOSE;
+    return a > d ? WIN : a < d ? LOSE : BOTH;
+  }
+
+  // ---------------------------------------------------------------- 棋盘
+  // 每方 6 行 × 5 列：r=0 为前线，r=5 为底线；c 从该方自己的左手数起。
+  const CAMP_RC = [[1, 1], [1, 3], [2, 2], [3, 1], [3, 3]];
+  const HQ_RC = [[5, 1], [5, 3]];
+  const isCampRC = (r, c) => CAMP_RC.some(q => q[0] === r && q[1] === c);
+  const isHqRC = (r, c) => HQ_RC.some(q => q[0] === r && q[1] === c);
+
+  // 布阵位（25 个，非行营），按 r、c 顺序；棋子编号 = 方 × 25 + 布阵位序号，因此编号不泄露兵种
+  const SLOTS = [];
+  for (let r = 0; r < 6; r++) for (let c = 0; c < 5; c++) if (!isCampRC(r, c)) SLOTS.push([r, c]);
+
+  const boardCache = {};
+  function getBoard(np) {
+    if (boardCache[np]) return boardCache[np];
+    const N = np === 4 ? 129 : 60;
+    const nodes = [];
+    const at = (p, r, c) => p * 30 + r * 5 + c;
+    const mid = (i, j) => 120 + i * 3 + j; // 九宫：i 行 j 列（从上到下、从左到右）
+
+    for (let p = 0; p < np; p++) {
+      for (let r = 0; r < 6; r++) for (let c = 0; c < 5; c++) {
+        let x, y;
+        if (np === 4) {
+          let dx = c - 2, dy = 3 + r;
+          for (let k = 0; k < p; k++) [dx, dy] = [dy, -dx]; // 逆时针转 90°：下→右→上→左
+          x = 8 + dx; y = 8 + dy;
+        } else {
+          x = p === 0 ? c : 4 - c;
+          y = p === 0 ? 6 + r : 5 - r;
+        }
+        nodes.push({
+          id: at(p, r, c), p, r, c, x, y,
+          camp: isCampRC(r, c), hq: isHqRC(r, c),
+        });
+      }
+    }
+    if (np === 4) {
+      for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++)
+        nodes.push({ id: mid(i, j), p: -1, r: i, c: j, x: 6 + 2 * j, y: 6 + 2 * i, camp: false, hq: false });
+    }
+
+    const road = Array.from({ length: N }, () => new Set());
+    const rail = Array.from({ length: N }, () => new Set());
+    const link = (a, b, isRail) => {
+      const g = isRail ? rail : road;
+      g[a].add(b); g[b].add(a);
+    };
+
+    for (let p = 0; p < np; p++) {
+      for (let r = 0; r < 6; r++) for (let c = 0; c < 5; c++) {
+        const a = at(p, r, c);
+        if (c < 4) link(a, at(p, r, c + 1), r === 0 || r === 4);
+        if (r < 5) link(a, at(p, r + 1, c), r < 4 && (c === 0 || c === 4));
+        if (isCampRC(r, c)) { // 行营连八方
+          for (const [dr, dc] of [[-1, -1], [-1, 1], [1, -1], [1, 1]]) link(a, at(p, r + dr, c + dc), false);
+        }
+      }
+    }
+
+    // 铁路「直线」：同一条线上可一次走任意步；弯轨视为直线
+    const tracks = [];
+    const col = (p, c, out) => { // 某方第 c 列；out=true 由底向前线
+      const a = [];
+      for (let r = 4; r >= 0; r--) a.push(at(p, r, c));
+      return out ? a : a.reverse();
+    };
+    for (let p = 0; p < np; p++) {
+      tracks.push([0, 1, 2, 3, 4].map(c => at(p, 0, c)));
+      tracks.push([0, 1, 2, 3, 4].map(c => at(p, 4, c)));
+    }
+    if (np === 4) {
+      const midLine = { // 从下往上 / 从右往左 穿过九宫
+        v: j => [mid(2, j), mid(1, j), mid(0, j)],
+        h: i => [mid(i, 2), mid(i, 1), mid(i, 0)],
+      };
+      tracks.push([...col(0, 0, true), ...midLine.v(0), ...col(2, 4, false)]);
+      tracks.push([at(0, 0, 2), ...midLine.v(1), at(2, 0, 2)]);
+      tracks.push([...col(0, 4, true), ...midLine.v(2), ...col(2, 0, false)]);
+      tracks.push([...col(1, 0, true), ...midLine.h(2), ...col(3, 4, false)]);
+      tracks.push([at(1, 0, 2), ...midLine.h(1), at(3, 0, 2)]);
+      tracks.push([...col(1, 4, true), ...midLine.h(0), ...col(3, 0, false)]);
+      for (let p = 0; p < 4; p++) tracks.push([...col(p, 4, true), ...col((p + 1) % 4, 0, false)]); // 四角弯轨
+    } else {
+      tracks.push([...col(0, 0, true), ...col(1, 4, false)]);
+      tracks.push([at(0, 0, 2), at(1, 0, 2)]);
+      tracks.push([...col(0, 4, true), ...col(1, 0, false)]);
+    }
+    for (const t of tracks) for (let i = 1; i < t.length; i++) link(t[i - 1], t[i], true);
+    for (let a = 0; a < N; a++) for (const b of rail[a]) road[a].delete(b);
+
+    // rays[n]：从 n 出发沿铁路直线的各方向。skip 为与前面某方向重合的前缀长度（只需判空，不重复产生落点）
+    const rays = Array.from({ length: N }, () => []);
+    for (let n = 0; n < N; n++) {
+      const cand = [];
+      for (const t of tracks) {
+        const i = t.indexOf(n);
+        if (i < 0) continue;
+        const f = t.slice(i + 1), b = t.slice(0, i).reverse();
+        if (f.length) cand.push(f);
+        if (b.length) cand.push(b);
+      }
+      cand.sort((a, b) => b.length - a.length);
+      for (const c of cand) {
+        let skip = 0;
+        for (const e of rays[n]) {
+          let k = 0;
+          while (k < c.length && k < e.nodes.length && c[k] === e.nodes[k]) k++;
+          skip = Math.max(skip, k);
+        }
+        if (skip < c.length) rays[n].push({ nodes: c, skip });
+      }
+    }
+
+    const B = {
+      np, N, nodes, tracks, rays,
+      road: road.map(s => [...s]),
+      rail: rail.map(s => [...s]),
+      camp: Uint8Array.from(nodes, n => n.camp ? 1 : 0),
+      hq: Uint8Array.from(nodes, n => n.hq ? 1 : 0),
+      onRail: Uint8Array.from(rail, s => s.size ? 1 : 0),
+      at, mid,
+      home: (p, k) => at(p, SLOTS[k][0], SLOTS[k][1]),
+      team: p => np === 4 ? p & 1 : p,
+    };
+    return (boardCache[np] = B);
+  }
+
+  // ---------------------------------------------------------------- 布阵
+  function slotAllows(k, t) {
+    const [r, c] = SLOTS[k];
+    if (t === FLAG) return isHqRC(r, c);
+    if (t === MINE) return r >= 4;
+    if (t === BOMB) return r > 0;
+    return true;
+  }
+  function layoutError(types) {
+    if (!types || types.length !== PER) return '棋子数量不对';
+    const n = new Array(12).fill(0);
+    for (let k = 0; k < PER; k++) {
+      const t = types[k];
+      if (!(t >= 0 && t < 12)) return '存在未知棋子';
+      n[t]++;
+      if (!slotAllows(k, t)) {
+        if (t === FLAG) return '军旗必须放在大本营';
+        if (t === MINE) return '地雷只能放在最后两排';
+        return '炸弹不能放在第一排';
+      }
+    }
+    for (let t = 0; t < 12; t++) if (n[t] !== COUNTS[t]) return NAMES[t] + '数量不对';
+    return null;
+  }
+
+  // ---------------------------------------------------------------- 对局
+  // vis：'dark' 只见己方；'ally' 己方与盟友互见；'open' 全明
+  const DRAW_ROUNDS = 31; // 连续 31 回合无碰子判和
+
+  class Game {
+    constructor({ np = 4, vis = 'dark', layouts, first = 0 }) {
+      const B = this.B = getBoard(np);
+      this.np = np; this.vis = vis;
+      this.n = np * PER;
+      this.type = new Int8Array(this.n);
+      this.pos = new Int16Array(this.n);
+      this.at = new Int16Array(B.N).fill(-1);
+      this.shown = new Uint8Array(this.n); // 对所有人公开的棋子（亮出的军旗、已阵亡的司令）
+      for (let p = 0; p < np; p++) {
+        const err = layoutError(layouts[p]);
+        if (err) throw new Error(`第 ${p} 方布阵无效：${err}`);
+        for (let k = 0; k < PER; k++) {
+          const id = p * PER + k, node = B.home(p, k);
+          this.type[id] = layouts[p][k];
+          this.pos[id] = node;
+          this.at[node] = id;
+        }
+      }
+      this.alive = new Array(np).fill(true);
+      this.turn = first;
+      this.ply = 0;
+      this.quiet = 0;
+      this.log = [];
+      this.over = null;
+    }
+
+    owner(id) { return (id / PER) | 0; }
+    team(p) { return this.B.team(p); }
+    sees(p, q) { // p 能否看见 q 方的棋子
+      return p === q || this.vis === 'open' || (this.vis === 'ally' && this.team(p) === this.team(q));
+    }
+    drawLimit() { return DRAW_ROUNDS * this.alive.filter(Boolean).length; }
+
+    movable(id) {
+      const t = this.type[id], n = this.pos[id];
+      return n >= 0 && t !== FLAG && t !== MINE && !this.B.hq[n];
+    }
+
+    // 从 from 出发的合法落点 → Map(落点, 路径)
+    movesFrom(from) {
+      const out = new Map(), B = this.B, at = this.at;
+      const id = at[from];
+      if (id < 0 || !this.movable(id)) return out;
+      const me = this.team(this.owner(id));
+      const free = n => at[n] < 0;
+      const hit = n => at[n] >= 0 && this.team(this.owner(at[n])) !== me && !B.camp[n];
+      for (const n of B.road[from]) if (free(n) || hit(n)) out.set(n, [from, n]);
+      if (!B.onRail[from]) return out;
+      for (const { nodes } of B.rays[from]) {
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          if (free(n) || hit(n)) if (!out.has(n)) out.set(n, [from, ...nodes.slice(0, i + 1)]);
+          if (!free(n)) break;
+        }
+      }
+      if (this.type[id] === ENG) { // 工兵在铁路上可任意转弯
+        const prev = new Map([[from, -1]]), q = [from];
+        while (q.length) {
+          const u = q.shift();
+          for (const v of B.rail[u]) {
+            if (prev.has(v)) continue;
+            if (free(v)) { prev.set(v, u); q.push(v); }
+            else if (hit(v)) prev.set(v, u);
+            else continue;
+            if (!out.has(v)) {
+              const path = [v];
+              for (let w = u; w >= 0; w = prev.get(w)) path.unshift(w);
+              out.set(v, path);
+            }
+          }
+        }
+      }
+      return out;
+    }
+
+    // 该走法是否只有工兵才能走出来（公开信息：旁人据此可断定它是工兵）
+    engineerOnly(from, to) {
+      const B = this.B;
+      if (B.road[from].includes(to)) return false;
+      for (const { nodes } of B.rays[from]) {
+        for (const n of nodes) {
+          if (n === to) return false;
+          if (this.at[n] >= 0) break;
+        }
+      }
+      return true;
+    }
+
+    allMoves(p) {
+      const out = [];
+      for (let id = p * PER; id < (p + 1) * PER; id++) {
+        if (this.pos[id] < 0) continue;
+        for (const to of this.movesFrom(this.pos[id]).keys()) out.push([this.pos[id], to]);
+      }
+      return out;
+    }
+    hasMove(p) {
+      for (let id = p * PER; id < (p + 1) * PER; id++)
+        if (this.pos[id] >= 0 && this.movesFrom(this.pos[id]).size) return true;
+      return false;
+    }
+
+    play(from, to) {
+      if (this.over) throw new Error('对局已结束');
+      const a = this.at[from];
+      if (a < 0 || this.owner(a) !== this.turn) throw new Error('不是当前行棋方的棋子');
+      const path = this.movesFrom(from).get(to);
+      if (!path) throw new Error('不合法的走法');
+      const d = this.at[to];
+      const ev = {
+        n: this.ply, p: this.turn, a, from, to, path, d,
+        eng: this.engineerOnly(from, to),
+        res: 0,     // 0 移动  1 攻方胜  2 攻方亡  3 同归于尽
+        flag: -1,   // 被扛旗的一方
+        si: [],     // 本步阵亡司令的一方
+        out: [],    // 本步出局：[{p, why:'flag'|'stuck'}]
+      };
+      this.at[from] = -1;
+      if (d < 0) {
+        this.at[to] = a; this.pos[a] = to; this.quiet++;
+      } else {
+        ev.res = battle(this.type[a], this.type[d]);
+        this.quiet = 0;
+        if (ev.res !== WIN) this._kill(a, ev);
+        if (ev.res !== LOSE) this._kill(d, ev);
+        if (ev.res === WIN) { this.at[to] = a; this.pos[a] = to; }
+        else if (ev.res === BOTH) this.at[to] = -1;
+        if (this.type[d] === FLAG) { ev.flag = this.owner(d); this.shown[d] = 1; }
+      }
+      this.ply++;
+      this.log.push(ev);
+      if (ev.flag >= 0) this._eliminate(ev.flag, 'flag', ev);
+      this._advance(ev);
+      return ev;
+    }
+
+    _kill(id, ev) {
+      this.pos[id] = -1;
+      if (this.type[id] === SI) { // 司令阵亡：亮军旗
+        const p = this.owner(id);
+        ev.si.push(p);
+        this.shown[id] = 1;
+        for (let k = p * PER; k < (p + 1) * PER; k++) if (this.type[k] === FLAG) this.shown[k] = 1;
+      }
+    }
+    _eliminate(p, why, ev) {
+      this.alive[p] = false;
+      ev.out.push({ p, why });
+      for (let id = p * PER; id < (p + 1) * PER; id++) {
+        if (this.pos[id] >= 0) { this.at[this.pos[id]] = -1; this.pos[id] = -1; }
+      }
+    }
+    _winner() {
+      const t = new Set();
+      for (let p = 0; p < this.np; p++) if (this.alive[p]) t.add(this.team(p));
+      return t.size === 1 ? [...t][0] : -1;
+    }
+    _advance(ev) {
+      let w = this._winner();
+      while (w < 0) {
+        do this.turn = (this.turn + 1) % this.np; while (!this.alive[this.turn]);
+        if (this.hasMove(this.turn)) break;
+        this._eliminate(this.turn, 'stuck', ev); // 无子可动
+        w = this._winner();
+      }
+      if (w >= 0) this.over = { winner: w, why: ev.out[ev.out.length - 1].why };
+      else if (this.quiet >= this.drawLimit()) this.over = { winner: -1, why: 'quiet' };
+      if (this.over) ev.over = this.over;
+    }
+
+    // p 方的全部可见信息。AI 与界面都只拿这个对象，看不见的兵种一律是 -1
+    observe(p) {
+      const types = new Array(this.n);
+      for (let i = 0; i < this.n; i++) types[i] = this.sees(p, this.owner(i)) || this.shown[i] ? this.type[i] : -1;
+      return {
+        np: this.np, vis: this.vis, me: p, turn: this.turn, ply: this.ply, quiet: this.quiet,
+        limit: this.drawLimit(), alive: this.alive.slice(), types, pos: Array.from(this.pos),
+        log: this.log.map(e => ({ p: e.p, a: e.a, d: e.d, from: e.from, to: e.to, eng: e.eng, res: e.res, flag: e.flag, si: e.si, out: e.out })),
+      };
+    }
+
+    snapshot() {
+      return {
+        type: Array.from(this.type), pos: Array.from(this.pos), shown: Array.from(this.shown),
+        alive: this.alive.slice(), turn: this.turn, ply: this.ply, quiet: this.quiet,
+        logLen: this.log.length, over: this.over,
+      };
+    }
+    restore(s) {
+      this.type.set(s.type); this.pos.set(s.pos); this.shown.set(s.shown);
+      this.at.fill(-1);
+      for (let i = 0; i < this.n; i++) if (this.pos[i] >= 0) this.at[this.pos[i]] = i;
+      this.alive = s.alive.slice(); this.turn = s.turn; this.ply = s.ply; this.quiet = s.quiet;
+      this.log.length = s.logLen; this.over = s.over;
+    }
+  }
+
+  root.JQ = Object.assign(root.JQ || {}, {
+    FLAG, MINE, BOMB, ENG, PAI, LIAN, YING, TUAN, LV, SHI, JUN, SI,
+    NAMES, CHARS, COUNTS, PER, WIN, LOSE, BOTH, SLOTS, DRAW_ROUNDS,
+    battle, getBoard, slotAllows, layoutError, Game,
+  });
+})(typeof globalThis !== 'undefined' ? globalThis : self);
+</script>
+<script id="s-infer">
+/* 四国军棋 · 布阵库、逻辑推断与局面抽样
+ *   deduce   由公开战报推断每个暗子可能是哪些兵种（AI 与界面的「推断标记」共用）
+ *   Sampler  在推断允许的范围内，按常见布阵习惯抽样出若干套「可能的真实局面」
+ */
+(function (root) {
+  'use strict';
+  const J = root.JQ;
+  const { FLAG, MINE, BOMB, ENG, PAI, LIAN, YING, TUAN, LV, SHI, JUN, SI,
+    CHARS, COUNTS, PER, WIN, LOSE, BOTH, SLOTS, battle, getBoard, slotAllows, layoutError } = J;
+
+  function makeRng(seed) {
+    let a = (seed >>> 0) || 1;
+    return () => {
+      a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  const RES = new Uint8Array(144);
+  for (let a = 0; a < 12; a++) for (let d = 0; d < 12; d++) RES[a * 12 + d] = battle(a, d);
+  const ALL = 0xFFF, bit = t => 1 << t;
+  const POP = new Uint8Array(4096);
+  for (let i = 1; i < 4096; i++) POP[i] = POP[i >> 1] + (i & 1);
+  const lowType = m => 31 - Math.clz32(m & -m);
+
+  // ================================================================ 布阵
+  // 每行依次为：前线 5、二排 3、三排 4、四排 3、五排 5、底线 5
+  const FORMATIONS = [
+    { name: '三角雷', rows: '团排师连旅 炸营炸 军工连司 旅团师 工雷营连工 雷旗雷排排' },
+    { name: '虚实雷', rows: '旅连团排师 司炸军 炸排营旅 团师营 工连雷雷工 连排雷旗工' },
+    { name: '双炸护帅', rows: '师连营连旅 旅炸团 炸司排军 工师团 工雷连营工 雷旗雷排排' },
+    { name: '快攻', rows: '军排旅排师 炸师炸 旅连连司 团营团 工连工雷工 营排雷旗雷' },
+    { name: '稳守反击', rows: '营团连旅团 师炸师 司工工军 炸旅营 连雷排连工 雷旗雷排排' },
+    { name: '假旗诱敌', rows: '旅排营团师 炸连旅 军工营炸 师团司 工雷连工连 雷排雷旗排' },
+    { name: '重兵左翼', rows: '师营团连排 军炸旅 司旅连工 师炸团 营工雷雷连 排排雷旗工' },
+    { name: '藏锋', rows: '团连师排旅 旅炸军 炸营团连 师工司 工雷工营连 雷旗雷排排' },
+    { name: '中路突破', rows: '连旅师团营 团司炸 炸师旅连 军工工 连工雷雷营 排排雷旗排' },
+    { name: '两翼齐飞', rows: '师排连营师 炸团炸 旅营连旅 司团军 工雷工连工 雷旗雷排排' },
+  ];
+  const parseLayout = rows => [...rows.replace(/\s/g, '')].map(ch => CHARS.indexOf(ch));
+  for (const f of FORMATIONS) {
+    f.types = parseLayout(f.rows);
+    const e = layoutError(f.types);
+    if (e) throw new Error(f.name + '：' + e);
+  }
+  const MIRROR = SLOTS.map(([r, c]) => SLOTS.findIndex(([a, b]) => a === r && b === 4 - c));
+  const mirror = types => MIRROR.map(k => types[k]);
+
+  function shuffleLayout(types, rng, swaps) {
+    const out = types.slice();
+    for (let s = 0, guard = 0; s < swaps && guard < 400; guard++) {
+      const i = (rng() * PER) | 0, j = (rng() * PER) | 0;
+      if (out[i] === out[j] || !slotAllows(i, out[j]) || !slotAllows(j, out[i])) continue;
+      if (out[i] < 2 || out[j] < 2) continue; // 旗与雷的骨架保持不动
+      if (Math.abs(out[i] - out[j]) > 3 && rng() < 0.7) continue;
+      if ((SLOTS[i][0] === 5 && (SLOTS[i][1] === 1 || SLOTS[i][1] === 3)) && out[j] > PAI) continue; // 空大本营不放好子
+      if ((SLOTS[j][0] === 5 && (SLOTS[j][1] === 1 || SLOTS[j][1] === 3)) && out[i] > PAI) continue;
+      [out[i], out[j]] = [out[j], out[i]];
+      s++;
+    }
+    return out;
+  }
+  // best：只从自对弈胜率靠前的阵型里挑（高难度 AI 用）
+  const STRONG = ['快攻', '藏锋', '两翼齐飞', '双炸护帅', '三角雷'];
+  function makeLayout(rng, best = false) {
+    const lib = best ? FORMATIONS.filter(f => STRONG.includes(f.name)) : FORMATIONS;
+    let t = lib[(rng() * lib.length) | 0].types;
+    if (rng() < 0.5) t = mirror(t);
+    return shuffleLayout(t, rng, 2 + ((rng() * 5) | 0));
+  }
+  function randomLayout(rng) { // 完全随机但合规
+    const out = new Array(PER).fill(-1);
+    for (const t of [FLAG, MINE, BOMB]) for (let i = 0; i < COUNTS[t]; i++) {
+      const free = [];
+      for (let k = 0; k < PER; k++) if (out[k] < 0 && slotAllows(k, t)) free.push(k);
+      out[free[(rng() * free.length) | 0]] = t;
+    }
+    const rest = [];
+    for (let t = ENG; t <= SI; t++) for (let i = 0; i < COUNTS[t]; i++) rest.push(t);
+    for (let i = rest.length - 1; i > 0; i--) { const j = (rng() * (i + 1)) | 0;[rest[i], rest[j]] = [rest[j], rest[i]]; }
+    return out.map(t => t < 0 ? rest.pop() : t);
+  }
+
+  // 先验：各布阵位出现各兵种的对数概率（阵型库 + 均匀分布混合，避免对怪异布阵毫无准备）
+  const PRIOR = (() => {
+    const rng = makeRng(20240601), cnt = SLOTS.map(() => new Float64Array(12)), M = 3000;
+    for (let i = 0; i < M; i++) makeLayout(rng).forEach((t, k) => cnt[k][t]++);
+    const uni = SLOTS.map(() => new Float64Array(12));
+    for (let i = 0; i < M; i++) randomLayout(rng).forEach((t, k) => uni[k][t]++);
+    return SLOTS.map((_, k) => Float64Array.from({ length: 12 }, (_, t) =>
+      slotAllows(k, t) ? Math.log(0.55 * cnt[k][t] / M + 0.45 * uni[k][t] / M + 0.002) : -30));
+  })();
+  // 布阵位之间是否相邻（用于「雷多半挨着旗」）
+  const SLOT_ADJ = SLOTS.map(([r, c]) => SLOTS.map(([a, b]) => Math.abs(a - r) + Math.abs(b - c) === 1));
+  const HQ_SLOT = SLOTS.map(([r, c]) => r === 5 && (c === 1 || c === 3));
+
+  // ================================================================ 推断
+  const SLOT_MASK = SLOTS.map((_, k) => { let m = 0; for (let t = 0; t < 12; t++) if (slotAllows(k, t)) m |= bit(t); return m; });
+  const CAP = new Uint8Array(4096); // 兵种集合的总枚数
+  for (let m = 1; m < 4096; m++) CAP[m] = CAP[m & (m - 1)] + COUNTS[lowType(m)];
+
+  // 返回 { mask[id]: 可能兵种位集, moved[id], rel: 双方都未知的碰子约束 }
+  function deduce(obs, { smart = true } = {}) {
+    const n = obs.np * PER, mask = new Uint16Array(n), moved = new Uint8Array(n), kills = new Uint8Array(n), attacks = new Uint8Array(n);
+    const rel = [];
+    for (let i = 0; i < n; i++) mask[i] = obs.types[i] >= 0 ? bit(obs.types[i]) : SLOT_MASK[i % PER];
+    for (const e of obs.log) {
+      moved[e.a] = 1;
+      mask[e.a] &= ~(bit(FLAG) | bit(MINE));
+      if (e.eng) mask[e.a] &= bit(ENG);
+      if (e.d < 0) continue;
+      attacks[e.a]++;
+      if (e.res === WIN) kills[e.a]++;
+      if (e.res === LOSE) kills[e.d]++;
+      if (!smart) continue;
+      if (e.flag >= 0) mask[e.d] &= bit(FLAG); else mask[e.d] &= ~bit(FLAG);
+      rel.push(e);
+      const dead = e.res === BOTH ? [e.a, e.d] : e.res === WIN ? [e.d] : [e.a];
+      for (const x of dead) mask[x] &= e.si.includes((x / PER) | 0) ? bit(SI) : ~bit(SI); // 没亮旗 → 死的不是司令
+    }
+    if (smart) {
+      const cnt = new Uint8Array(4096);
+      for (let again = true, guard = 0; again && guard < 40; guard++) {
+        again = false;
+        const set = (i, m) => { if (m && m !== mask[i]) { mask[i] = m; again = true; } };
+        for (const e of rel) { // 碰子结果的两两约束
+          let ma = 0, md = 0;
+          for (let a = 2; a < 12; a++) if (mask[e.a] & bit(a)) for (let d = 0; d < 12; d++)
+            if ((mask[e.d] & bit(d)) && RES[a * 12 + d] === e.res) { ma |= bit(a); md |= bit(d); }
+          set(e.a, mask[e.a] & ma); set(e.d, mask[e.d] & md);
+        }
+        for (let p = 0; p < obs.np; p++) { // 枚数约束（Hall 条件）：某组兵种已被恰好占满 → 其余棋子排除该组
+          cnt.fill(0);
+          let fixed = true;
+          for (let i = p * PER; i < p * PER + PER; i++) { cnt[mask[i]]++; if (POP[mask[i]] > 1) fixed = false; }
+          if (fixed) continue;
+          for (let b = 1; b < 4096; b <<= 1) for (let m = 0; m < 4096; m++) if (m & b) cnt[m] += cnt[m ^ b];
+          for (let m = 1; m < 4095; m++) if (cnt[m] && cnt[m] === CAP[m]) {
+            for (let i = p * PER; i < p * PER + PER; i++) if (mask[i] & ~m) set(i, mask[i] & ~m);
+          }
+        }
+      }
+    }
+    return { mask, moved, kills, attacks, rel };
+  }
+
+  // ================================================================ 抽样（在约束内做 Metropolis 换子）
+  class Sampler {
+    constructor(obs, know, rng, usePrior = true) {
+      this.rng = rng;
+      const n = this.n = obs.np * PER;
+      this.mask = know.mask;
+      this.type = new Int8Array(n);
+      this.groups = [];
+      this.lp = new Array(n);
+      for (let p = 0; p < obs.np; p++) {
+        const ids = [];
+        for (let i = p * PER; i < p * PER + PER; i++) {
+          if (POP[know.mask[i]] === 1) this.type[i] = lowType(know.mask[i]); else ids.push(i);
+          this.lp[i] = usePrior ? PRIOR[i % PER].slice() : new Float64Array(12);
+          if (usePrior && obs.types[i] < 0) this._behaviour(obs, know, i);
+        }
+        if (ids.length > 1) this.groups.push({ p, ids });
+      }
+      this.usePrior = usePrior;
+      this.rel = Array.from({ length: n }, () => []);
+      for (const e of know.rel) { // 只有双方都不确定时才需要在抽样中检查
+        if (POP[know.mask[e.a]] === 1 || POP[know.mask[e.d]] === 1) continue;
+        this.rel[e.a].push(e); this.rel[e.d].push(e);
+      }
+      for (const g of this.groups) this._match(g);
+      this._repair();
+      this.step(400 * Math.max(1, this.groups.length));
+    }
+    _behaviour(obs, know, i) { // 行为线索：主动碰子的不像工兵/炸弹；碰已显威的强子则像炸弹
+      const lp = this.lp[i];
+      for (const e of obs.log) {
+        if (e.a !== i || e.d < 0) continue;
+        let strong = false;
+        for (const f of obs.log) { if (f === e) break; if ((f.a === e.d && f.res === WIN) || (f.d === e.d && f.res === LOSE)) strong = true; }
+        if (strong) lp[BOMB] += 1.2; else { lp[BOMB] -= 0.8; lp[ENG] -= 0.7; lp[PAI] -= 0.2; }
+      }
+    }
+    // 二分图匹配：给每个未知棋子一个掩码允许的兵种
+    _match({ p, ids }) {
+      const left = COUNTS.slice();
+      for (let i = p * PER; i < p * PER + PER; i++) if (POP[this.mask[i]] === 1) left[this.type[i]]--;
+      const holder = Array.from({ length: 12 }, () => []);
+      const order = ids.slice().sort((a, b) => POP[this.mask[a]] - POP[this.mask[b]] || this.rng() - 0.5);
+      const place = (i, seen) => {
+        const ts = [];
+        for (let t = 0; t < 12; t++) if ((this.mask[i] & bit(t)) && !(seen & bit(t))) ts.push(t);
+        ts.sort((a, b) => this.lp[i][b] - this.lp[i][a] + (this.rng() - 0.5) * 2);
+        for (const t of ts) if (holder[t].length < left[t]) { holder[t].push(i); return true; }
+        for (const t of ts) {
+          for (let k = 0; k < holder[t].length; k++) {
+            const j = holder[t][k];
+            holder[t][k] = i;
+            if (place(j, seen | bit(t))) return true;
+            holder[t][k] = j;
+          }
+        }
+        return false;
+      };
+      for (const i of order) place(i, 0);
+      for (let t = 0; t < 12; t++) for (const i of holder[t]) this.type[i] = t;
+    }
+    _bad(i) {
+      let c = 0;
+      for (const e of this.rel[i]) if (RES[this.type[e.a] * 12 + this.type[e.d]] !== e.res) c++;
+      return c;
+    }
+    // 让棋子 i 改为兵种 t：在本方内部沿一条换子链腾挪，保持每子都在自己的可能范围内
+    _force(g, i, t) {
+      const T = this.type, old = T[i];
+      if (old === t) return true;
+      const prev = new Int8Array(12).fill(-1), via = new Int16Array(12).fill(-1), q = [t];
+      prev[t] = t;
+      while (q.length && prev[old] < 0) {
+        const u = q.shift();
+        const start = (this.rng() * g.ids.length) | 0;
+        for (let k = 0; k < g.ids.length; k++) {
+          const j = g.ids[(start + k) % g.ids.length];
+          if (j === i || T[j] !== u) continue;
+          for (let v = 0; v < 12; v++) if (prev[v] < 0 && (this.mask[j] & bit(v))) { prev[v] = u; via[v] = j; q.push(v); }
+        }
+      }
+      if (prev[old] < 0) return false;
+      for (let v = old; v !== t; v = prev[v]) T[via[v]] = v;
+      T[i] = t;
+      return true;
+    }
+    _repair() { // 消除尚未满足的碰子约束
+      const T = this.type, rels = [];
+      for (const g of this.groups) for (const i of g.ids) for (const e of this.rel[i]) if (e.a === i) rels.push(e);
+      const group = i => this.groups.find(g => g.p === ((i / PER) | 0));
+      for (let it = 0; it < 3000; it++) {
+        const bad = rels.filter(e => RES[T[e.a] * 12 + T[e.d]] !== e.res);
+        if (!bad.length) return true;
+        const e = bad[(this.rng() * bad.length) | 0], pairs = [];
+        for (let a = 0; a < 12; a++) if (this.mask[e.a] & bit(a)) for (let d = 0; d < 12; d++)
+          if ((this.mask[e.d] & bit(d)) && RES[a * 12 + d] === e.res) pairs.push([a, d]);
+        // 优先只动一边
+        const near = pairs.filter(([a, d]) => a === T[e.a] || d === T[e.d]);
+        const from = near.length && this.rng() < 0.7 ? near : pairs;
+        const [a, d] = from[(this.rng() * from.length) | 0];
+        this._force(group(e.a), e.a, a); this._force(group(e.d), e.d, d);
+      }
+      return false;
+    }
+    _mineFlag(p) { // 雷挨着旗的数量
+      const o = p * PER, T = this.type;
+      let f = -1, c = 0;
+      for (let k = 0; k < PER; k++) if (HQ_SLOT[k] && T[o + k] === FLAG) f = k;
+      if (f < 0) return 0;
+      for (let k = 15; k < PER; k++) if (T[o + k] === MINE && SLOT_ADJ[f][k]) c++;
+      return c;
+    }
+    step(m) {
+      const { type: T, mask, rel, rng, groups } = this;
+      if (!groups.length) return;
+      for (let s = 0; s < m; s++) {
+        const g = groups[s % groups.length], ids = g.ids;
+        const i = ids[(rng() * ids.length) | 0], j = ids[(rng() * ids.length) | 0];
+        const a = T[i], b = T[j];
+        if ((s & 7) === 7) { // 偶尔三子轮换，避免两两互换走不通的死角
+          const k = ids[(rng() * ids.length) | 0], c = T[k];
+          if (a === b || b === c || a === c || !(mask[i] & (1 << b)) || !(mask[j] & (1 << c)) || !(mask[k] & (1 << a))) continue;
+          const L = this.lp;
+          let d = L[i][b] + L[j][c] + L[k][a] - L[i][a] - L[j][b] - L[k][c];
+          if (this.usePrior) d -= 0.8 * this._mineFlag(g.p);
+          T[i] = b; T[j] = c; T[k] = a;
+          if (this.usePrior) d += 0.8 * this._mineFlag(g.p);
+          if ((d < 0 && rng() >= Math.exp(d)) || this._bad(i) || this._bad(j) || this._bad(k)) { T[i] = a; T[j] = b; T[k] = c; }
+          continue;
+        }
+        if (a === b || !(mask[i] & (1 << b)) || !(mask[j] & (1 << a))) continue;
+        const heavy = a < 2 || b < 2;
+        let d = this.lp[i][b] + this.lp[j][a] - this.lp[i][a] - this.lp[j][b];
+        if (heavy && this.usePrior) d -= 0.8 * this._mineFlag(g.p);
+        T[i] = b; T[j] = a;
+        if (heavy && this.usePrior) d += 0.8 * this._mineFlag(g.p);
+        if ((d < 0 && rng() >= Math.exp(d)) || (rel[i].length && this._bad(i)) || (rel[j].length && this._bad(j))) { T[i] = a; T[j] = b; }
+      }
+    }
+    next() { this.step(60 * this.groups.length); return this.type; }
+  }
+
+  root.JQ = Object.assign(J, {
+    makeRng, FORMATIONS, mirrorLayout: mirror, shuffleLayout, makeLayout, randomLayout, deduce, Sampler, RES, PRIOR, POP,
+  });
+})(typeof globalThis !== 'undefined' ? globalThis : self);
+</script>
+<script id="s-ai">
+/* 四国军棋 · AI 搜索
+ * 输入只有 Game.observe(p) 的结果：看不见的兵种是 -1，AI 无从偷看。
+ * 暗棋：对抽样出的多套可能局面分别搜索再取平均；明棋：直接 alpha-beta 深搜。
+ */
+(function (root) {
+  'use strict';
+  const J = root.JQ;
+  const { FLAG, MINE, BOMB, ENG, PAI, SI, COUNTS, PER, WIN, LOSE, BOTH, SLOTS, RES, getBoard, deduce, Sampler, makeRng } = J;
+
+  // 估值参数。BASE 为手工初值，PARAMS 由自对弈调校得出（tools/tune.js）
+  const BASE = {
+    val: [0, 14, 36, 17, 6, 9, 15, 23, 35, 53, 80, 108],
+    domBase: 0.8, domGain: 0.4,   // 子力随对方剩余兵力浮动
+    flag: 260,                    // 扛掉一家军旗的额外价值（该家余子另计）
+    att: 0.17, attPow: 1.15,      // 对可吃目标的牵引
+    dan: 0.10, danPow: 1.6,       // 对克星的回避
+    flagPull: 26, flagPow: 0.9,   // 逼近敌旗
+    guard: 0.9,                   // 优先对付逼近己方军旗的敌子
+    camp: 3.5, campFlag: 4,       // 占行营；旗侧行营更值钱
+    mineFlag: 16,                 // 旗侧地雷的附加价值
+    cover: 5,                     // 旗侧留子
+    hide: 0.35,                   // 对手看不出价值的子，受到的威胁打折后的下限
+    rail: 1,                      // 占铁路
+    stay: 1.5,                    // 后两排未动过的子一动就露底
+    info: 1.5,                    // 碰暗子能换来情报
+    show: 0,                      // 尚未暴露的强子主动碰子的代价
+  };
+  // 各棋盘的调校结果；明棋先沿用同一棋盘的暗棋参数
+  const PARAMS = {
+    dark2: /*dark2*/{ val: [0, 25.9, 37.7, 26.3, 7.78, 8.74, 15.6, 22.7, 33.9, 39.9, 82.3, 162], domBase: 0.602, domGain: 0.564, flag: 303, att: 0.202, attPow: 1.57, dan: 0.0743, danPow: 1.84, flagPull: 24.7, flagPow: 1.14, guard: 0.954, camp: 1.46, campFlag: 5.2, mineFlag: 27.8, cover: 5.63, hide: 0.268, rail: 1.33, stay: 1.77, info: 1.14, show: 2.25 }/**/,
+    dark4: /*dark4*/{ val: [0, 18.6, 33.3, 16.9, 7.74, 9.88, 16.3, 23.9, 29.4, 38.3, 92.1, 140], domBase: 0.568, domGain: 0.522, flag: 297, att: 0.218, attPow: 1.62, dan: 0.068, danPow: 1.84, flagPull: 31.5, flagPow: 1.29, guard: 1.16, camp: 2.02, campFlag: 5.03, mineFlag: 24.1, cover: 6.24, hide: 0.302, rail: 1.15, stay: 1.75, info: 1.91 }/**/,
+    open2: /*open2*/{ val: [0, 23, 32.7, 29.4, 9.11, 8.19, 14.3, 17, 25.8, 48.3, 73, 126], domBase: 0.429, domGain: 0.515, flag: 305, att: 0.192, attPow: 1.28, dan: 0.078, danPow: 1.48, flagPull: 18.3, flagPow: 1.22, guard: 0.97, camp: 1.41, campFlag: 5.53, mineFlag: 30.3, cover: 3.93, hide: 0.218, rail: 1.08, stay: 2.06, info: 1.01, show: 1.98 }/**/,
+    open4: /*open4*/{ val: [0, 21.4, 27.9, 22.8, 6.39, 9.96, 14.2, 15.4, 25.2, 39.7, 70.4, 121], domBase: 0.418, domGain: 0.397, flag: 296, att: 0.213, attPow: 1.72, dan: 0.0824, danPow: 1.97, flagPull: 48.5, flagPow: 1.65, guard: 0.907, camp: 1.6, campFlag: 4.48, mineFlag: 25.8, cover: 5.62, hide: 0.287, rail: 1.33, stay: 1.42, info: 2.09, show: 0 }/**/,
+  };
+  const paramsOf = (np, dark, over) => ({ ...BASE, ...PARAMS[(dark ? 'dark' : 'open') + np], ...over });
+  const WINV = 1e5;
+
+  function makeCore(np) {
+    const B = getBoard(np), N = B.N, NP = np * PER;
+    const road = B.road.map(a => Uint8Array.from(a));
+    const rail = B.rail.map(a => Uint8Array.from(a));
+    const rays = B.rays.map(rs => rs.map(r => ({ v: Uint8Array.from(r.nodes), s: r.skip })));
+    const { camp, hq, onRail } = B;
+    const team = Uint8Array.from({ length: np }, (_, p) => B.team(p));
+    const own = Uint8Array.from({ length: NP }, (_, i) => (i / PER) | 0);
+    const tm = Uint8Array.from(own, p => team[p]);
+
+    const at = new Int16Array(N), pos = new Int16Array(NP), typ = new Int8Array(NP), base = new Int32Array(NP);
+    const alive = new Uint8Array(np);
+    const pst = new Float32Array(24 * N), V = [new Float32Array(12), new Float32Array(12)];
+    let P = BASE, turn = 0, ev = 0, winner = -1, sp = 0, nodes = 0, h1 = 0, h2 = 0;
+
+    // ---- 走法栈
+    const MAXP = 64, MAXM = 1024;
+    const L = Array.from({ length: MAXP }, () => new Int32Array(MAXM));
+    const S = Array.from({ length: MAXP }, () => new Float32Array(MAXM));
+    const sId = new Int16Array(MAXP), sFrom = new Int16Array(MAXP), sTo = new Int16Array(MAXP), sD = new Int16Array(MAXP),
+      sTurn = new Int8Array(MAXP), sEl = new Int8Array(MAXP), sEv = new Float64Array(MAXP), sH1 = new Int32Array(MAXP), sH2 = new Int32Array(MAXP);
+    const elPos = Array.from({ length: MAXP }, () => new Int16Array(PER));
+
+    // ---- Zobrist
+    const zr = makeRng(77), z1 = new Int32Array(np * 12 * N), z2 = new Int32Array(np * 12 * N), t1 = new Int32Array(np), t2 = new Int32Array(np);
+    for (let i = 0; i < z1.length; i++) { z1[i] = (zr() * 4294967296) | 0; z2[i] = (zr() * 4294967296) | 0; }
+    for (let i = 0; i < np; i++) { t1[i] = (zr() * 4294967296) | 0; t2[i] = (zr() * 4294967296) | 0; }
+    const zi = (id, n) => (own[id] * 12 + typ[id]) * N + n;
+
+    function setPosition(obs) {
+      at.fill(-1);
+      for (let i = 0; i < NP; i++) { pos[i] = obs.pos[i]; if (pos[i] >= 0) at[pos[i]] = i; }
+      for (let p = 0; p < np; p++) alive[p] = obs.alive[p] ? 1 : 0;
+      turn = obs.turn; winner = -1; sp = 0; st.fill(0);
+    }
+    function setTypes(types) {
+      for (let i = 0; i < NP; i++) { typ[i] = types[i]; base[i] = (tm[i] * 12 + typ[i]) * N; }
+    }
+    function resetEval(salt = 0) { // salt：不同抽样局面的置换表互不干扰
+      ev = 0; h1 = t1[turn] ^ Math.imul(salt, 0x9E3779B1); h2 = t2[turn] ^ Math.imul(salt, 0x85EBCA6B);
+      for (let i = 0; i < NP; i++) if (pos[i] >= 0) {
+        ev += (tm[i] ? -1 : 1) * pst[base[i] + pos[i]];
+        h1 ^= z1[zi(i, pos[i])]; h2 ^= z2[zi(i, pos[i])];
+      }
+    }
+
+    // ---------------------------------------------------------------- 走子
+    function make(id, to) {
+      const f = pos[id], d = at[to], s = sp++, sg = tm[id] ? -1 : 1, b = base[id];
+      sId[s] = id; sFrom[s] = f; sTo[s] = to; sD[s] = d; sTurn[s] = turn; sEl[s] = -1; sEv[s] = ev; sH1[s] = h1; sH2[s] = h2;
+      sSt[s] = st[id];
+      if (d >= 0) st[id] = 2; else if (!st[id]) st[id] = 1;
+      at[f] = -1;
+      let k = zi(id, f); h1 ^= z1[k]; h2 ^= z2[k];
+      if (d < 0) {
+        at[to] = id; pos[id] = to; ev += sg * (pst[b + to] - pst[b + f]);
+        k = zi(id, to); h1 ^= z1[k]; h2 ^= z2[k];
+      } else {
+        const r = RES[typ[id] * 12 + typ[d]];
+        if (r !== LOSE) { pos[d] = -1; ev += sg * pst[base[d] + to]; k = zi(d, to); h1 ^= z1[k]; h2 ^= z2[k]; }
+        if (r === WIN) {
+          at[to] = id; pos[id] = to; ev += sg * (pst[b + to] - pst[b + f]);
+          k = zi(id, to); h1 ^= z1[k]; h2 ^= z2[k];
+        } else {
+          pos[id] = -1; ev -= sg * pst[b + f];
+          if (r === BOTH) at[to] = -1;
+        }
+        if (typ[d] === FLAG) { // 扛旗：该方全部离场
+          const p = own[d], e = elPos[s];
+          sEl[s] = p; alive[p] = 0;
+          for (let q = 0; q < PER; q++) {
+            const i = p * PER + q, n = pos[i];
+            e[q] = n;
+            if (n >= 0) { ev += sg * pst[base[i] + n]; at[n] = -1; pos[i] = -1; k = zi(i, n); h1 ^= z1[k]; h2 ^= z2[k]; }
+          }
+          winner = tm[id];
+          for (let q = 0; q < np; q++) if (alive[q] && team[q] !== tm[id]) winner = -1;
+        }
+      }
+      h1 ^= t1[turn]; h2 ^= t2[turn];
+      do turn = turn + 1 === np ? 0 : turn + 1; while (!alive[turn]);
+      h1 ^= t1[turn]; h2 ^= t2[turn];
+    }
+    function unmake() {
+      const s = --sp, id = sId[s], f = sFrom[s], to = sTo[s], d = sD[s];
+      turn = sTurn[s]; ev = sEv[s]; h1 = sH1[s]; h2 = sH2[s]; winner = -1;
+      if (sEl[s] >= 0) {
+        const p = sEl[s], e = elPos[s];
+        alive[p] = 1;
+        for (let q = 0; q < PER; q++) if (e[q] >= 0) { pos[p * PER + q] = e[q]; at[e[q]] = p * PER + q; }
+      }
+      pos[id] = f; at[f] = id; at[to] = d; st[id] = sSt[s];
+      if (d >= 0) pos[d] = to;
+    }
+
+    // ---------------------------------------------------------------- 信息约束
+    // bel[d*12+t]：就攻方所知，用兵种 t 去碰棋子 d 是否划算。不划算的碰子搜索中双方都不考虑，
+    // 免得把「恰好知道对方是什么」当成既成事实。belM 为 d 在搜索中移动过之后的版本；
+    // st：0 原地未动  1 搜索中移动过  2 搜索中碰赢过（已暴露，不再过滤）
+    const bel = new Uint8Array(NP * 12), belM = new Uint8Array(NP * 12), st = new Uint8Array(NP), sSt = new Uint8Array(MAXP);
+    let useBel = false;
+    const would = (d, t) => st[d] === 2 || (st[d] ? belM : bel)[d * 12 + t] === 1;
+
+    // ---------------------------------------------------------------- 走法生成
+    const stamp = new Int32Array(N), queue = new Int16Array(N);
+    let tick = 0;
+    // mode 0：只要不亏的碰子  1：再加移动  2：根节点，全部合法走法
+    function gen(p, mode, mv, sc) {
+      let n = 0;
+      const me = team[p];
+      for (let id = p * PER, end = id + PER; id < end; id++) {
+        const f = pos[id];
+        if (f < 0) continue;
+        const t = typ[id];
+        if (t < 2 || hq[f]) continue;
+        const b = base[id], vf = pst[b + f], t12 = t * 12;
+        const rd = road[f];
+        for (let i = 0; i < rd.length; i++) {
+          const v = rd[i], o = at[v];
+          if (o < 0) { if (mode) { mv[n] = id << 8 | v; sc[n++] = pst[b + v] - vf; } }
+          else if (tm[o] !== me && !camp[v] && (!useBel || mode === 2 || would(o, t))) {
+            const r = RES[t12 + typ[o]];
+            if (r === WIN) { mv[n] = id << 8 | v; sc[n++] = pst[base[o] + v] + 1000; }
+            else if (r === BOTH) { const g = pst[base[o] + v] - vf; if (g > -4 || mode === 2) { mv[n] = id << 8 | v; sc[n++] = g + 1000; } }
+            else if (mode === 2) { mv[n] = id << 8 | v; sc[n++] = -vf; }
+          }
+        }
+        if (!onRail[f]) continue;
+        if (t !== ENG) {
+          const rs = rays[f];
+          for (let q = 0; q < rs.length; q++) {
+            const ray = rs[q].v, skip = rs[q].s;
+            for (let i = 0; i < ray.length; i++) {
+              const v = ray[i], o = at[v];
+              if (o < 0) { if (mode && i >= skip) { mv[n] = id << 8 | v; sc[n++] = pst[b + v] - vf; } continue; }
+              if (i >= skip && tm[o] !== me && (!useBel || mode === 2 || would(o, t))) {
+                const r = RES[t12 + typ[o]];
+                if (r === WIN) { mv[n] = id << 8 | v; sc[n++] = pst[base[o] + v] + 1000; }
+                else if (r === BOTH) { const g = pst[base[o] + v] - vf; if (g > -4 || mode === 2) { mv[n] = id << 8 | v; sc[n++] = g + 1000; } }
+                else if (mode === 2) { mv[n] = id << 8 | v; sc[n++] = -vf; }
+              }
+              break;
+            }
+          }
+        } else {
+          const k = ++tick;
+          let qh = 0, qt = 0;
+          queue[qt++] = f; stamp[f] = k;
+          while (qh < qt) {
+            const ra = rail[queue[qh++]];
+            for (let i = 0; i < ra.length; i++) {
+              const v = ra[i];
+              if (stamp[v] === k) continue;
+              stamp[v] = k;
+              const o = at[v];
+              if (o < 0) { queue[qt++] = v; if (mode) { mv[n] = id << 8 | v; sc[n++] = pst[b + v] - vf; } }
+              else if (tm[o] !== me && (!useBel || mode === 2 || would(o, t))) {
+                const r = RES[t12 + typ[o]];
+                if (r === WIN) { mv[n] = id << 8 | v; sc[n++] = pst[base[o] + v] + 1000; }
+                else if (r === BOTH) { const g = pst[base[o] + v] - vf; if (g > -4 || mode === 2) { mv[n] = id << 8 | v; sc[n++] = g + 1000; } }
+                else if (mode === 2) { mv[n] = id << 8 | v; sc[n++] = -vf; }
+              }
+            }
+          }
+        }
+      }
+      return n;
+    }
+    function pick(mv, sc, i, n) { // 选择排序一步
+      let b = i;
+      for (let j = i + 1; j < n; j++) if (sc[j] > sc[b]) b = j;
+      if (b !== i) { const m = mv[b], s = sc[b]; mv[b] = mv[i]; sc[b] = sc[i]; mv[i] = m; sc[i] = s; }
+      return mv[i];
+    }
+
+    // ---------------------------------------------------------------- 估值表
+    const INF = 48;
+    const enter = new Uint8Array(N), bq = Array.from({ length: INF + 8 }, () => new Int16Array(N)), bl = new Int32Array(INF + 8);
+    const distN = new Uint8Array(NP * N), distE = new Uint8Array(NP * N);
+    // 各点走到 target 约需几步（铁路一步直达；有子挡路加价）
+    function bfs(target, out, off, eng) {
+      out.fill(INF, off, off + N); bl.fill(0);
+      out[off + target] = 0; bq[0][bl[0]++] = target;
+      for (let c = 0; c < INF; c++) for (let q = 0; q < bl[c]; q++) {
+        const u = bq[c][q];
+        if (out[off + u] !== c || (u !== target && hq[u])) continue;
+        const nd = c + (u === target ? 1 : enter[u]);
+        if (nd >= INF) continue;
+        const relax = v => { if (nd < out[off + v]) { out[off + v] = nd; bq[nd][bl[nd]++] = v; } };
+        for (let i = 0; i < road[u].length; i++) relax(road[u][i]);
+        if (!onRail[u]) continue;
+        if (!eng) {
+          for (let k = 0; k < rays[u].length; k++) {
+            const ray = rays[u][k].v;
+            for (let i = 0; i < ray.length; i++) { relax(ray[i]); if (at[ray[i]] >= 0) break; }
+          }
+        } else {
+          const k = ++tick;
+          let qh = 0, qt = 0;
+          queue[qt++] = u; stamp[u] = k;
+          while (qh < qt) {
+            const ra = rail[queue[qh++]];
+            for (let i = 0; i < ra.length; i++) {
+              const v = ra[i];
+              if (stamp[v] === k) continue;
+              stamp[v] = k; relax(v);
+              if (at[v] < 0) queue[qt++] = v;
+            }
+          }
+        }
+      }
+    }
+    // pMine[id]：该子是地雷/军旗的概率（对普通棋子而言是硬障碍）
+    function buildDist(pMine) {
+      for (let n = 0; n < N; n++) {
+        const o = at[n];
+        enter[n] = o < 0 ? 1 : camp[n] ? 3 : Math.round(2 + 4 * pMine[o]);
+      }
+      for (let i = 0; i < NP; i++) {
+        if (pos[i] < 0) continue;
+        bfs(pos[i], distN, i * N, false);
+        if (pMine[i] > 0.02) bfs(pos[i], distE, i * N, true);
+      }
+    }
+    const decay = (pow, out) => { for (let d = 0; d < 64; d++) out[d] = d >= INF ? 0 : Math.pow(Math.max(1, d), -pow); return out; };
+    const dA = new Float32Array(64), dD = new Float32Array(64), dF = new Float32Array(64), dG = new Float32Array(64);
+
+    function setParams(p) { P = p; decay(P.attPow, dA); decay(P.danPow, dD); decay(P.flagPow, dF); decay(1, dG); }
+    setParams(BASE);
+
+    const cntT = [new Uint8Array(12), new Uint8Array(12)], flagOf = new Int16Array(np);
+    const gain = new Float32Array(NP * 12); // gain[i*12+t]：就对方所知，用兵种 t 碰棋子 i 的期望得失
+    function buildValues() {
+      cntT[0].fill(0); cntT[1].fill(0); flagOf.fill(-1);
+      for (let i = 0; i < NP; i++) if (pos[i] >= 0) { cntT[tm[i]][typ[i]]++; if (typ[i] === FLAG) flagOf[own[i]] = pos[i]; }
+      for (let T = 0; T < 2; T++) { // 子力价值：能吃的越多越值钱
+        const foe = cntT[1 - T], v = V[T];
+        let tot = 0;
+        for (let t = BOMB; t <= SI; t++) tot += foe[t];
+        let below = 0;
+        for (let t = 0; t <= SI; t++) {
+          let k = 1;
+          if (t >= ENG) { k = P.domBase + P.domGain * (tot ? (below + 0.5 * foe[t]) / tot : 1); below += foe[t]; }
+          v[t] = P.val[t] * k;
+        }
+        if (foe[MINE]) v[ENG] *= cntT[T][ENG] === 1 ? 1.5 : cntT[T][ENG] === 2 ? 1.15 : 1; // 工兵稀缺时更珍贵
+        v[FLAG] = P.flag;
+      }
+    }
+    const expo = [new Float32Array(144), new Float32Array(144)]; // expo[T][t*12+te]：T 方兵种 t 会被敌兵种 te 主动攻击的比例
+    function trueGain() { // 全明：得失即真实结果
+      for (let i = 0; i < NP; i++) {
+        const t = typ[i], vd = V[tm[i]][t], va = V[1 - tm[i]];
+        for (let a = 2; a < 12; a++) { const r = RES[a * 12 + t]; gain[i * 12 + a] = r === WIN ? vd : r === BOTH ? vd - va[a] : -va[a]; }
+      }
+    }
+    function buildEval() {
+      for (let T = 0; T < 2; T++) {
+        const x = expo[T]; x.fill(0);
+        for (let i = 0; i < NP; i++) if (tm[i] === T && pos[i] >= 0) for (let te = 2; te < 12; te++) if (gain[i * 12 + te] > 0) x[typ[i] * 12 + te] += 1 / cntT[T][typ[i]];
+      }
+      const flagN = [];
+      for (let p = 0; p < np; p++) if (flagOf[p] >= 0) flagN.push([team[p], flagOf[p]]);
+      for (let T = 0; T < 2; T++) for (let t = 0; t < 12; t++) {
+        const o = (T * 12 + t) * N, v = V[T][t];
+        for (let n = 0; n < N; n++) pst[o + n] = v;
+        if (t >= 2) for (let n = 0; n < N; n++) {
+          if (camp[n]) pst[o + n] += t >= 6 || t === BOMB ? P.camp : P.camp * 0.5;
+          if (hq[n]) pst[o + n] -= v * 0.5; // 进了大本营就动不了
+          else if (onRail[n] && t >= ENG) pst[o + n] += P.rail;
+        }
+      }
+      for (const [T, f] of flagN) { // 旗侧：雷更值钱、要留守子、要占住旁边的行营
+        const nb = [...road[f], ...rail[f]];
+        for (const n of nb) {
+          for (let t = 1; t < 12; t++) pst[(T * 12 + t) * N + n] += t === MINE ? P.mineFlag : P.cover;
+          for (const m of road[n]) if (camp[m]) for (let t = 2; t < 12; t++) pst[(T * 12 + t) * N + m] += P.campFlag * 0.5;
+        }
+      }
+      for (let e = 0; e < NP; e++) { // 每个敌子对我方各兵种的吸引与威胁
+        const ne = pos[e];
+        if (ne < 0) continue;
+        const T = 1 - tm[e], te = typ[e], ve = V[1 - T][te], mob = te >= 2 && !hq[ne], off = e * N;
+        let near = 0;
+        if (mob) for (const [q, f] of flagN) if (q === T) { const fi = at[f]; near = Math.max(near, dG[distN[fi * N + ne]]); }
+        let flagSide = false;
+        if (te === MINE) for (const [q, f] of flagN) if (q !== T && (road[f].includes(ne))) flagSide = true;
+        for (let t = 2; t < 12; t++) {
+          if (!cntT[T][t]) continue;
+          const o = (T * 12 + t) * N, vt = V[T][t];
+          let D = distN, a = 0, b = 0, dec = dA;
+          if (te === FLAG) { a = t === BOMB ? P.flagPull * 0.4 : P.flagPull; dec = dF; if (t === ENG) D = distE; }
+          else {
+            const g = gain[e * 12 + t]; // 牵引与威胁都按各方所知计算，不用抽样真值，免得 AI「恰好」绕开看不见的雷和炸弹
+            if (g > 0) a = g * P.att;
+            if (te === MINE && t === ENG) { D = distE; if (flagSide) a += 14 * P.att; }
+            if (camp[ne]) a *= 0.35;
+            a *= 1 + P.guard * near;
+            if (mob) {
+              const q = RES[te * 12 + t];
+              if (q === WIN) b = vt * P.dan; else if (q === BOTH) b = Math.max(0, vt - ve) * P.dan;
+              if (b) b *= P.hide + (1 - P.hide) * expo[T][t * 12 + te];
+            }
+          }
+          if (a) for (let n = 0; n < N; n++) pst[o + n] += a * dec[D[off + n]];
+          if (b) for (let n = 0; n < N; n++) if (!camp[n]) pst[o + n] -= b * dD[distN[off + n]];
+        }
+      }
+    }
+
+    // ---------------------------------------------------------------- 静态搜索（只看碰子）
+    function qs(alpha, beta, depth) {
+      nodes++;
+      const me = team[turn];
+      if (winner >= 0) return winner === me ? WINV - sp : -WINV + sp;
+      let best = me ? -ev : ev;
+      if (depth <= 0 || best >= beta) return best;
+      if (best > alpha) alpha = best;
+      const mv = L[sp], sc = S[sp], n = gen(turn, 0, mv, sc), stand = best;
+      for (let i = 0; i < n; i++) {
+        const m = pick(mv, sc, i, n);
+        if (stand + sc[i] - 1000 + 12 < alpha) break;
+        make(m >> 8, m & 255);
+        const v = team[turn] === me ? qs(alpha, beta, depth - 1) : -qs(-beta, -alpha, depth - 1);
+        unmake();
+        if (v > best) { best = v; if (v > alpha) { alpha = v; if (v >= beta) return v; } }
+      }
+      return best;
+    }
+
+    // 我方走完一步之后的局面价值：依次考察各敌家能否得手
+    function reply(me, depth) {
+      const T = team[me], sg = T ? -1 : 1;
+      if (winner >= 0) return winner === T ? WINV : -WINV;
+      let v = sg * ev, first = true;
+      const t0 = turn, h01 = h1, h02 = h2;
+      for (let p = turn; p !== me;) {
+        if (team[p] !== T) {
+          turn = p;
+          const mv = L[sp], sc = S[sp], n = gen(p, 0, mv, sc);
+          for (let i = 0; i < n; i++) {
+            const m = pick(mv, sc, i, n), id = m >> 8, to = m & 255, d = at[to];
+            if (sg * ev - (sc[i] - 1000) - 12 > v) break;
+            if (!first && own[d] !== me) continue; // 盟友还有一步可以自救
+            make(id, to);
+            const x = team[turn] === T ? qs(-1e9, 1e9, depth) : -qs(-1e9, 1e9, depth);
+            unmake();
+            if (x < v) v = x;
+          }
+          first = false;
+        }
+        do p = p + 1 === np ? 0 : p + 1; while (!alive[p]);
+      }
+      turn = t0; h1 = h01; h2 = h02;
+      return v;
+    }
+
+    // ---------------------------------------------------------------- alpha-beta
+    const TT = 1 << 19, ttK = new Int32Array(TT), ttM = new Int32Array(TT), ttV = new Float32Array(TT), ttD = new Int8Array(TT), ttF = new Uint8Array(TT);
+    const killer = new Int32Array(MAXP * 2), hist = new Float32Array(NP * 256);
+    let stop = Infinity, abort = false;
+    const now = () => performance.now();
+    function clearTT() { ttD.fill(-1); ttF.fill(0); killer.fill(0); hist.fill(0); }
+
+    function ab(depth, alpha, beta) {
+      const me = team[turn];
+      if (winner >= 0) return winner === me ? WINV - sp : -WINV + sp;
+      if (depth <= 0) return qs(alpha, beta, 6);
+      if ((++nodes & 1023) === 0 && now() > stop) abort = true;
+      if (abort) return 0;
+      const slot = h1 & (TT - 1);
+      let hm = 0;
+      if (ttF[slot] && ttK[slot] === h2) {
+        hm = ttM[slot];
+        if (ttD[slot] >= depth) {
+          const v = ttV[slot], f = ttF[slot];
+          if (f === 3 || (f === 1 && v >= beta) || (f === 2 && v <= alpha)) return v;
+        }
+      }
+      const mv = L[sp], sc = S[sp], n = gen(turn, 1, mv, sc);
+      if (!n) return (me ? -ev : ev) - 50; // 近似：无子可动
+      const k0 = killer[sp * 2], k1 = killer[sp * 2 + 1];
+      for (let i = 0; i < n; i++) {
+        const m = mv[i];
+        if (m === hm) sc[i] = 1e7;
+        else if (sc[i] < 900) sc[i] += (m === k0 ? 300 : m === k1 ? 250 : 0) + Math.min(200, hist[(m >> 8) * 256 + (m & 255)]);
+      }
+      const a0 = alpha;
+      let best = -1e9, bm = 0;
+      for (let i = 0; i < n; i++) {
+        const m = pick(mv, sc, i, n), id = m >> 8, to = m & 255, quiet = at[to] < 0;
+        make(id, to);
+        const same = team[turn] === me;
+        let v;
+        const red = quiet && depth >= 2 && i >= 6 ? (i >= 24 && depth >= 3 ? 2 : 1) : 0; // 靠后的静步减深
+        const call = (d, a, b) => same ? ab(d, a, b) : -ab(d, -b, -a);
+        if (i === 0) v = call(depth - 1, alpha, beta);
+        else {
+          v = call(depth - 1 - red, alpha, alpha + 0.01);
+          if (v > alpha && red && !abort) v = call(depth - 1, alpha, alpha + 0.01);
+          if (v > alpha && v < beta && !abort) v = call(depth - 1, alpha, beta);
+        }
+        unmake();
+        if (abort) return 0;
+        if (v > best) {
+          best = v; bm = m;
+          if (v > alpha) {
+            alpha = v;
+            if (v >= beta) {
+              if (quiet) {
+                if (killer[sp * 2] !== m) { killer[sp * 2 + 1] = killer[sp * 2]; killer[sp * 2] = m; }
+                hist[id * 256 + to] += depth * depth;
+              }
+              break;
+            }
+          }
+        }
+      }
+      ttK[slot] = h2; ttM[slot] = bm; ttV[slot] = best; ttD[slot] = depth; ttF[slot] = best >= beta ? 1 : best > a0 ? 3 : 2;
+      return best;
+    }
+
+    return {
+      B, N, NP, at, pos, typ, own, tm, team, V, pst, base, bel, belM, L, S, alive,
+      setPosition, setTypes, resetEval, setParams, buildDist, buildValues, trueGain, buildEval, gain, make, unmake, gen, pick, qs, reply, ab, clearTT,
+      get ev() { return ev; }, get turn() { return turn; }, get winner() { return winner; },
+      get nodes() { return nodes; }, set nodes(v) { nodes = v; },
+      get aborted() { return abort; },
+      setStop(t) { stop = t; abort = false; },
+      setBelief(on) { useBel = on; },
+    };
+  }
+  const cores = {};
+  const core = np => cores[np] || (cores[np] = makeCore(np));
+
+  // ================================================================ 决策
+  const LEVELS = [null,
+    { name: '入门', smart: false, prior: false, samples: 3, reply: false, noise: 14, openDepth: 1, openNoise: 14, ms: 60 },
+    { name: '普通', smart: true, prior: false, samples: 6, reply: true, depth: 1, noise: 4, openDepth: 2, openNoise: 4, ms: 150 },
+    { name: '困难', smart: true, prior: true, samples: 16, reply: true, depth: 3, belief: true, noise: 2, openDepth: 4, openNoise: 0, ms: 500 },
+    { name: '大师', smart: true, prior: true, samples: 60, reply: true, depth: 5, belief: true, deep: { k: 12, depth: 9, samples: 32, margin: 8, mix: 0.3 }, noise: 0, openDepth: 12, openNoise: 0, ms: 1500 },
+  ];
+
+  // 就攻方 A 的所知（w[t]：目标为兵种 t 的权重），用每个兵种去碰目标 i 是否划算
+  function fillBelief(C, i, w, theta) {
+    const Vd = C.V[C.tm[i]], Va = C.V[1 - C.tm[i]];
+    for (let v = 0; v < 2; v++) {
+      const out = v ? C.belM : C.bel;
+      let tot = 0;
+      for (let t = v ? 2 : 0; t < 12; t++) tot += w[t];
+      for (let te = 2; te < 12; te++) {
+        let g = 0;
+        for (let t = v ? 2 : 0; t < 12; t++) if (w[t]) {
+          const r = RES[te * 12 + t];
+          g += w[t] * (r === WIN ? Vd[t] : r === BOTH ? Vd[t] - Va[te] : -Va[te]);
+        }
+        out[i * 12 + te] = !tot || g / tot > theta ? 1 : 0;
+        if (!v) C.gain[i * 12 + te] = tot ? g / tot : 0;
+      }
+    }
+  }
+  // 敌方眼中我方（含盟友）各子：由公开战报 + 本次抽样中敌方自己的兵种推得
+  function foeBeliefs(C, pub, theta) {
+    const w = new Float64Array(12);
+    for (const q of pub) {
+      if (C.pos[q.id] < 0) continue;
+      let m = q.mask;
+      for (const [x, attacker, res] of q.fights) {
+        const tx = C.typ[x];
+        let k = 0;
+        for (let t = 0; t < 12; t++) if ((attacker ? t >= 2 && RES[t * 12 + tx] : tx >= 2 && RES[tx * 12 + t]) === res) k |= 1 << t;
+        m &= k;
+      }
+      if (!m) m = q.mask;
+      for (let t = 0; t < 12; t++) w[t] = m & (1 << t) ? q.w[t] : 0;
+      fillBelief(C, q.id, w, theta);
+    }
+  }
+  function publicView(obs, C, T) {
+    const out = [];
+    for (let i = 0; i < C.NP; i++) {
+      if (C.tm[i] !== T || obs.pos[i] < 0) continue;
+      let mask = 0;
+      for (let t = 0; t < 12; t++) if (J.slotAllows(i % PER, t)) mask |= 1 << t;
+      const fights = [];
+      for (const e of obs.log) {
+        if (e.a === i) { mask &= ~3; if (e.eng) mask = 1 << ENG; if (e.d >= 0) fights.push([e.d, true, e.res]); }
+        else if (e.d === i) fights.push([e.a, false, e.res]);
+      }
+      for (const e of obs.log) if (e.si.includes(C.own[i]) && obs.types[i] === FLAG) mask = 1; // 已亮的军旗
+      out.push({ id: i, mask, fights, w: Array.from(J.PRIOR[i % PER], Math.exp) });
+    }
+    return out;
+  }
+
+  // 根节点附加项：来回踱步扣分、工兵拐弯暴露身份扣分、临近判和时的取舍
+  function rootBias(obs, me, moves, P, know) {
+    const own = obs.log.filter(e => e.p === me).slice(-12);
+    let lastHit = -1;
+    obs.log.forEach((e, i) => { if (e.d >= 0) lastHit = i; });
+    const since = obs.log.length - 1 - lastHit;
+    return moves.map(m => {
+      let b = 0;
+      if (know && !know.moved[m.id] && m.id % PER >= 15) b -= P.stay; // 布阵位 15 起为后两排
+      if (m.cap) {
+        if (know && obs.types[m.foe] < 0) b += P.info * Math.min(1, (J.POP[know.mask[m.foe]] - 1) / 5);
+        if (know && !know.kills[m.id]) b -= P.show * P.val[obs.types[m.id]] / 100; // 强子一出手就露了身份
+        return b;
+      }
+      own.forEach((e, i) => {
+        const age = own.length - i;
+        if (e.a === m.id && e.from === m.to && e.res === 0) b -= age <= 2 ? 6 : 4 / Math.sqrt(age);
+      });
+      if (since > 24) b *= 1.5;
+      return b;
+    });
+  }
+  const gauss = rng => Math.sqrt(-2 * Math.log(1 - rng())) * Math.cos(6.283185 * rng());
+
+  // 越接近判和，不碰子的走法越趋向「和」：占优的一方该主动碰子，落后的一方可以拖
+  const calmFactor = obs => 1 - Math.min(1, obs.quiet / obs.limit) ** 3 * 0.9;
+  function finish(obs, C, moves, score, rng, noise) {
+    const keep = calmFactor(obs);
+    let best = -1, bv = -Infinity;
+    for (let i = 0; i < moves.length; i++) {
+      let v = score[i];
+      if (!moves[i].cap) v *= keep;
+      if (noise) v += gauss(rng) * noise;
+      if (v > bv) { bv = v; best = i; }
+    }
+    const m = moves[best];
+    return { id: m.id, from: C.pos[m.id], to: m.to, score: bv };
+  }
+  function rootMoves(C, obs) {
+    const n = C.gen(obs.me, 2, C.L[0], C.S[0]), out = [];
+    for (let i = 0; i < n; i++) { const m = C.L[0][i]; out.push({ id: m >> 8, to: m & 255, foe: C.at[m & 255], cap: C.at[m & 255] >= 0 }); }
+    return out;
+  }
+
+  function thinkDark(obs, cfg, rng, t0) {
+    const C = core(obs.np), me = obs.me, T = C.team[me], sg = T ? -1 : 1, NP = C.NP;
+    const theta = cfg.theta || 0, P = paramsOf(obs.np, true, cfg.params);
+    const know = deduce(obs, { smart: cfg.smart });
+    const sampler = new Sampler(obs, know, rng, cfg.prior);
+    C.setParams(P);
+    C.setPosition(obs); C.setBelief(false);
+    // 边缘分布：每个暗子是各兵种的概率
+    const K = cfg.belief ? 80 : 20, marg = new Float64Array(NP * 12);
+    for (let k = 0; k < K; k++) { const q = sampler.next(); for (let i = 0; i < NP; i++) marg[i * 12 + q[i]] += 1 / K; }
+    C.buildDist(Float32Array.from({ length: NP }, (_, i) => marg[i * 12] + marg[i * 12 + 1]));
+    C.setTypes(sampler.type);
+    const moves = rootMoves(C, obs), acc = new Float64Array(moves.length);
+    if (moves.length === 1) return finish(obs, C, moves, acc, rng, 0);
+    const pub = cfg.belief ? publicView(obs, C, T) : null;
+    const load = (types, salt) => {
+      C.setTypes(types); C.buildValues();
+      if (pub) {
+        foeBeliefs(C, pub, theta);
+        for (let i = 0; i < NP; i++) if (C.tm[i] !== T && C.pos[i] >= 0) fillBelief(C, i, marg.subarray(i * 12, i * 12 + 12), theta);
+        C.setBelief(true);
+      } else C.trueGain();
+      C.buildEval(); C.resetEval(salt);
+    };
+    C.nodes = 0;
+    let s = 0;
+    const share = cfg.deep ? 0.25 : 1; // 深搜档位先用少量时间筛出候选
+    for (; s < cfg.samples; s++) {
+      if (s >= 3 && performance.now() - t0 > cfg.ms * share) break;
+      load(sampler.next(), s);
+      for (let i = 0; i < moves.length; i++) {
+        const m = moves[i];
+        C.make(m.id, m.to);
+        acc[i] += cfg.reply ? C.reply(me, cfg.depth) : C.winner >= 0 ? WINV : sg * C.ev;
+        C.unmake();
+      }
+    }
+    const bias = rootBias(obs, me, moves, P, know);
+    for (let i = 0; i < acc.length; i++) acc[i] = acc[i] / s + bias[i] * (cfg.smart ? 1 : 0.5);
+    const info = { samples: s };
+    if (cfg.deep) deepen();
+    // 对候选走法逐局面深搜：同一批抽样局面逐层加深，每加深一层淘汰一半落后的候选。
+    // 只考察与浅搜最佳相差 margin 以内的走法，并按 mix 的比例保留浅搜评分，免得被少数抽样带偏
+    function deepen() {
+      const { k, depth, samples: M, from = 3, margin = 8, keep = 3, mix = 0.3 } = cfg.deep;
+      const calm = calmFactor(obs), eff = (i, x) => moves[i].cap ? x : x * calm;
+      const wide = acc.slice(), first = i => eff(i, wide[i]), order = moves.map((_, i) => i).sort((a, b) => first(b) - first(a));
+      let cand = order.slice(0, k).filter(i => first(i) > first(order[0]) - margin);
+      if (cand.length < 2) return;
+      const sets = Array.from({ length: M }, () => Int8Array.from(sampler.next()));
+      const val = new Map(cand.map(i => [i, new Float64Array(M)])), v = new Map();
+      let have = 0; // 已完成首层的局面数
+      const late = f => performance.now() - t0 > cfg.ms * f;
+      const mean = i => { let x = 0; const a = val.get(i); for (let q = 0; q < have; q++) x += a[q]; return (1 - mix) * (x / have + bias[i]) + mix * wide[i]; };
+      C.clearTT(); C.setStop(t0 + cfg.ms * 1.25); // 上一步留下的置换表是按旧估值算的，不能沿用
+      search: for (let d = from; d <= depth; d++) {
+        for (let q = 0; q < (d === from ? M : have); q++) {
+          if (late(1) && have >= 2) break search;
+          load(sets[q], 1000 + q);
+          for (const i of cand) {
+            const m = moves[i];
+            C.make(m.id, m.to);
+            v.set(i, C.winner >= 0 ? (C.winner === T ? WINV : -WINV)
+              : C.team[C.turn] === T ? C.ab(d - 1, -1e9, 1e9) : -C.ab(d - 1, -1e9, 1e9));
+            C.unmake();
+            if (C.aborted) break search;
+          }
+          for (const i of cand) val.get(i)[q] = v.get(i);
+          if (d === from) have++;
+          info.deepN = q + 1;
+        }
+        info.depth = d;
+        cand.sort((a, b) => eff(b, mean(b)) - eff(a, mean(a)));
+        cand = cand.slice(0, Math.max(keep, Math.ceil(cand.length / 2)));
+      }
+      if (!have) return;
+      const final = cand.map(mean);
+      acc.fill(-1e8);
+      cand.forEach((i, j) => { acc[i] = final[j]; });
+    }
+    C.setBelief(false);
+    const r = finish(obs, C, moves, acc, rng, cfg.noise);
+    r.nodes = C.nodes;
+    return Object.assign(r, info);
+  }
+
+  function thinkOpen(obs, cfg, rng, t0) {
+    const C = core(obs.np), me = obs.me, T = C.team[me], P = paramsOf(obs.np, false, cfg.params);
+    C.setParams(P);
+    C.setPosition(obs); C.setTypes(obs.types.map(t => t < 0 ? PAI : t));
+    C.buildDist(obs.types.map(t => t >= 0 && t < 2 ? 1 : 0));
+    C.setBelief(false); C.buildValues(); C.trueGain(); C.buildEval(); C.resetEval(); C.clearTT();
+    let moves = rootMoves(C, obs);
+    const bias = rootBias(obs, me, moves, P, null);
+    moves.forEach((m, i) => { m.b = bias[i]; m.v = 0; });
+    C.nodes = 0; C.setStop(t0 + cfg.ms);
+    let done = 0;
+    const exact = cfg.openNoise > 0 || obs.quiet > obs.limit / 2; // 加噪声或临近判和时要比较各走法的真实分值，不能只求上界
+    for (let d = 1; d <= cfg.openDepth; d++) {
+      let alpha = -1e9;
+      const vals = moves.map(() => -1e9);
+      let i = 0;
+      for (; i < moves.length; i++) {
+        const m = moves[i];
+        C.make(m.id, m.to);
+        const same = C.team[C.turn] === T || C.winner >= 0;
+        const call = (a, b) => C.winner >= 0 ? (C.winner === T ? WINV : -WINV) : same ? C.ab(d - 1, a - m.b, b - m.b) : -C.ab(d - 1, -(b - m.b), -(a - m.b));
+        let v;
+        if (exact || i === 0) v = call(-1e9, 1e9);
+        else { v = call(alpha, alpha + 0.01); if (v + m.b > alpha && !C.aborted) v = call(alpha, 1e9); }
+        C.unmake();
+        if (C.aborted) break;
+        vals[i] = v + m.b;
+        if (vals[i] > alpha) alpha = vals[i];
+      }
+      if (i === 0) break;
+      // 未搜完的一层：只采纳已搜部分（首着是上一层最佳，因此安全）
+      for (let j = 0; j < moves.length; j++) moves[j].v = j < i ? vals[j] : -1e9;
+      moves.sort((a, b) => b.v - a.v);
+      if (C.aborted) break;
+      done = d;
+      if (moves[0].v > WINV / 2 || performance.now() - t0 > cfg.ms * 0.55) break;
+    }
+    const r = finish(obs, C, moves, moves.map(m => m.v), rng, cfg.openNoise);
+    r.depth = done; r.nodes = C.nodes;
+    return r;
+  }
+
+  // 入口：level 1–4，scale 可整体缩放思考时间
+  function think(obs, level, seed, scale = 1) {
+    const cfg = typeof level === 'object' ? level : LEVELS[level], t0 = performance.now();
+    const c = scale === 1 ? cfg : { ...cfg, ms: cfg.ms * scale };
+    const rng = makeRng(seed);
+    const know = obs.types.some((t, i) => t < 0 && obs.pos[i] >= 0);
+    const r = (know ? thinkDark : thinkOpen)(obs, c, rng, t0);
+    r.ms = performance.now() - t0;
+    return r;
+  }
+
+  root.JQ = Object.assign(J, { BASE, PARAMS, paramsOf, LEVELS, makeCore, core, WINV, think });
+})(typeof globalThis !== 'undefined' ? globalThis : self);
+</script>
+<script>
+{
+  'use strict';
+  const J = JQ, { PER, NAMES, CHARS, COUNTS, SLOTS, WIN, LOSE, BOTH, FLAG, MINE, BOMB, ENG, SI } = J;
+  const $ = id => document.getElementById(id);
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const calm = matchMedia('(prefers-reduced-motion:reduce)');
+
+  // ================================================================ 本机存档（浏览器禁用存储时照常可玩）
+  const store = {
+    get(k, d) { try { const v = JSON.parse(localStorage.getItem('siguo.' + k)); return v === null ? d : v; } catch { return d; } },
+    set(k, v) { try { if (v === null) localStorage.removeItem('siguo.' + k); else localStorage.setItem('siguo.' + k, JSON.stringify(v)); } catch { /* 忽略 */ } },
+  };
+  const cfg = Object.assign({ np: 4, vis: 'dark', foe: 2, ally: 2, speed: 1, infer: 1, sound: 1, lay: null, mine: null }, store.get('cfg', {}));
+  if (J.layoutError(cfg.lay)) cfg.lay = J.FORMATIONS[0].types.slice();
+  if (cfg.mine && J.layoutError(cfg.mine)) cfg.mine = null;
+  const saveCfg = () => store.set('cfg', cfg);
+
+  // ================================================================ 状态
+  let phase = 'setup';            // setup 布阵 / play 对局 / over 终局与复盘
+  let game = null, G = null;      // 当前对局；G 为开局信息 {np,vis,foe,ally,lays,seed}
+  let moves = [], events = [], marks = {};
+  let sel = -1, targets = new Map(), busy = false, req = 0, watching = false, last = null;
+  const COLOR = ['红方', '蓝方', '黄方', '绿方'];
+  const np = () => G ? G.np : cfg.np;
+  const mate = p => J.getBoard(np()).team(p) === 0;
+  const who = p => p === 0 ? '我方' : np() === 4 && mate(p) ? '盟友' : COLOR[p];
+
+  // ================================================================ 棋盘
+  const GEO = {
+    4: { w: 680, h: 680, pad: 15, cw: 40, ch: 40, tw: 36, th: 28, X: n => n.x * 40 + 20, Y: n => n.y * 40 + 20 },
+    2: { w: 340, h: 568, pad: 15, cw: 68, ch: 44, tw: 57, th: 36, X: n => n.x * 68 + 34, Y: n => n.y * 44 + 22 + (n.y > 5 ? 40 : 0) },
+  };
+  let B, geo, cam, camFull;
+  const nx = n => geo.X(B.nodes[n]), ny = n => geo.Y(B.nodes[n]);
+  const isArc = (a, b) => { const m = B.nodes[a], n = B.nodes[b]; return B.np === 4 && m.p >= 0 && n.p >= 0 && m.p !== n.p; };
+  const arcCtl = (a, b) => { // 弯轨的控制点取靠近中央的那个直角顶点
+    const A = [nx(a), ny(b)], C = [nx(b), ny(a)], d = q => Math.hypot(q[0] - 340, q[1] - 340);
+    return d(A) < d(C) ? A : C;
+  };
+  function pathD(nodes) {
+    let d = `M${nx(nodes[0])} ${ny(nodes[0])}`;
+    for (let i = 1; i < nodes.length; i++) {
+      const a = nodes[i - 1], b = nodes[i];
+      if (isArc(a, b)) { const c = arcCtl(a, b); d += `Q${c[0]} ${c[1]} ${nx(b)} ${ny(b)}`; } else d += `L${nx(b)} ${ny(b)}`;
+    }
+    return d;
+  }
+
+  function drawLand() {
+    B = J.getBoard(np()); geo = GEO[B.np];
+    const four = B.np === 4, { w, h, pad } = geo, o = [];
+    // 搪瓷盘：四人为十字形，双人为长方形
+    const a = 240 - 11, b = 440 + 11, lo = -8, hi = 688, r = 20, q = 14;
+    const plate = four
+      ? `M${a + r} ${lo}H${b - r}Q${b} ${lo} ${b} ${lo + r}V${a - q}Q${b} ${a} ${b + q} ${a}H${hi - r}Q${hi} ${a} ${hi} ${a + r}V${b - r}Q${hi} ${b} ${hi - r} ${b}H${b + q}Q${b} ${b} ${b} ${b + q}V${hi - r}Q${b} ${hi} ${b - r} ${hi}H${a + r}Q${a} ${hi} ${a} ${hi - r}V${b + q}Q${a} ${b} ${a - q} ${b}H${lo + r}Q${lo} ${b} ${lo} ${b - r}V${a + r}Q${lo} ${a} ${lo + r} ${a}H${a - q}Q${a} ${a} ${a} ${a - q}V${lo + r}Q${a} ${lo} ${a + r} ${lo}Z`
+      : `M14 -8H${w - 14}Q${w + 8} -8 ${w + 8} 14V${h - 14}Q${w + 8} ${h + 8} ${w - 14} ${h + 8}H14Q-8 ${h + 8} -8 ${h - 14}V14Q-8 -8 14 -8Z`;
+    o.push(`<path class="plate0" d="${plate}" transform="translate(0 9)" stroke="var(--sh)" stroke-width="9"/><path class="plate" d="${plate}"/><path class="plate2" d="${plate}"/>`);
+    // 各方领地
+    for (let p = 0; p < B.np; p++) {
+      const ns = B.nodes.filter(n => n.p === p), xs = ns.map(n => geo.X(n)), ys = ns.map(n => geo.Y(n));
+      const x0 = Math.min(...xs) - geo.cw / 2 + 1, y0 = Math.min(...ys) - geo.ch / 2 + 1;
+      o.push(`<rect x="${x0}" y="${y0}" width="${Math.max(...xs) - Math.min(...xs) + geo.cw - 2}" height="${Math.max(...ys) - Math.min(...ys) + geo.ch - 2}" rx="11" fill="var(--t${p})"/>`);
+    }
+    if (four) o.push('<rect x="241" y="241" width="198" height="198" rx="11" fill="var(--mid)"/>');
+    else { // 山界
+      const hill = (x, y) => `<g transform="translate(${x} ${y})"><path d="M-31 15L-9 -13L3 2L11 -7L31 15Z" fill="var(--canvas)"/><path d="M-9 -13L3 2L-3 15H-12L-5 2ZM11 -7L31 15H16L8 4Z" fill="var(--canvas2)"/></g>`;
+      o.push(hill(102, 284), hill(238, 284));
+    }
+    // 公路
+    let road = '';
+    for (let n = 0; n < B.N; n++) for (const m of B.road[n]) if (m > n) road += `M${nx(n)} ${ny(n)}L${nx(m)} ${ny(m)}`;
+    o.push(`<path class="road" d="${road}"/>`);
+    // 铁路
+    let rail = '';
+    for (const t of B.tracks) {
+      const k = t.findIndex((n, i) => i && isArc(t[i - 1], n));
+      if (k > 0) rail += pathD([t[k - 1], t[k]]);
+      else rail += `M${nx(t[0])} ${ny(t[0])}L${nx(t[t.length - 1])} ${ny(t[t.length - 1])}`;
+    }
+    o.push(`<path class="r1" d="${rail}"/><path class="r2" d="${rail}"/>`);
+    // 兵站、行营、大本营
+    const sw = four ? 27 : 46, sh = four ? 19 : 26;
+    for (const n of B.nodes) {
+      const x = geo.X(n), y = geo.Y(n);
+      if (n.camp) o.push(`<circle class="cmp" cx="${x}" cy="${y}" r="${four ? 15.5 : 18}"/><circle class="cmp2" cx="${x}" cy="${y}" r="${four ? 12.6 : 15}"/><text class="cmt" x="${x}" y="${y + 5.4}">营</text>`);
+      else if (n.hq) {
+        const u = sw / 2 + 2, v = sh / 2 + 3;
+        o.push(`<path class="hq" stroke="var(--c${n.p})" d="M${x - u} ${y + v}V${y - 1}Q${x - u} ${y - v} ${x} ${y - v}Q${x + u} ${y - v} ${x + u} ${y - 1}V${y + v}Z"/><path d="M${x - 4} ${y + 8}V${y - 7}L${x + 7} ${y - 3.5}L${x - 4} ${y}" fill="var(--c${n.p})" stroke="var(--c${n.p})" stroke-width="1.8" stroke-linejoin="round"/>`);
+      } else o.push(`<rect class="stn" x="${x - sw / 2}" y="${y - sh / 2}" width="${sw}" height="${sh}" rx="3.5"/>`);
+    }
+    $('land').innerHTML = o.join('');
+    $('board').className = 'b' + B.np;
+    camFull = { x: -pad, y: -pad, w: w + pad * 2, h: h + pad * 2 };
+    $('board').style.setProperty('--ar', camFull.w / camFull.h);
+    $('under').innerHTML = $('over').innerHTML = '';
+    buildMen();
+  }
+
+  // ---- 镜头：布阵时推近我方阵地，开战后拉开；手机上可放大拖动
+  const svg = $('svg');
+  function setCam(c) {
+    cam = c;
+    svg.setAttribute('viewBox', `${c.x.toFixed(2)} ${c.y.toFixed(2)} ${c.w.toFixed(2)} ${c.h.toFixed(2)}`);
+    const s = svg.clientWidth / c.w || 1;
+    svg.classList.toggle('mini', geo.tw * s < 33);
+  }
+  const homeCam = () => np() === 4 ? { x: 198, y: 408, w: 284, h: 284 } : camFull; // 前线上方留出放提示的位置
+  function moveCam(to, ms = 650) {
+    if (calm.matches || !cam || !ms) { setCam(to); return Promise.resolve(); }
+    const from = cam;
+    return tween(ms, t => { const k = 1 - Math.pow(1 - t, 3); setCam({ x: from.x + (to.x - from.x) * k, y: from.y + (to.y - from.y) * k, w: from.w + (to.w - from.w) * k, h: from.h + (to.h - from.h) * k }); });
+  }
+  function clampCam(c) {
+    const f = camFull;
+    c.w = Math.max(f.w / 3.2, Math.min(f.w, c.w)); c.h = c.w * f.h / f.w;
+    c.x = Math.max(f.x, Math.min(f.x + f.w - c.w, c.x)); c.y = Math.max(f.y, Math.min(f.y + f.h - c.h, c.y));
+    return c;
+  }
+  function zoomed(on) { $('board').classList.toggle('zoomed', on); $('zoom').setAttribute('aria-pressed', on); }
+  $('zoom').onclick = () => {
+    const on = !$('board').classList.contains('zoomed');
+    zoomed(on); hideInfo();
+    const f = camFull;
+    moveCam(on ? clampCam({ x: f.x + f.w * 0.24, y: f.y + f.h * 0.48, w: f.w * 0.52, h: 1 }) : f, 300);
+  };
+  new ResizeObserver(() => { if (cam) setCam(cam); }).observe(svg);
+
+  function tween(ms, step) {
+    return new Promise(done => {
+      if (document.hidden || calm.matches) { step(1); done(); return; }
+      const t0 = performance.now();
+      const tick = now => { const t = Math.min(1, Math.max(0, (now - t0) / ms)); step(t); if (t < 1) requestAnimationFrame(tick); else done(); };
+      requestAnimationFrame(tick);
+    });
+  }
+
+  // ================================================================ 棋子
+  const NS = 'http://www.w3.org/2000/svg';
+  let men = [];
+  function buildMen() {
+    const four = B.np === 4, { tw, th } = geo, x = -tw / 2, y = -th / 2 - 1;
+    const f2 = four ? 22 : 30, f1 = four ? 27 : 32;
+    $('men').textContent = '';
+    men = [];
+    for (let id = 0; id < B.np * PER; id++) {
+      const p = (id / PER) | 0, el = document.createElementNS(NS, 'g');
+      el.setAttribute('class', `man c${p}`);
+      el.innerHTML = `<rect class="sd" x="${x + 1}" y="${y + 4}" width="${tw}" height="${th + 1}" rx="6"/><g class="lift">
+<rect x="${x}" y="${y}" width="${tw}" height="${th + 2}" rx="6" fill="var(--d${p})"/><rect x="${x}" y="${y}" width="${tw}" height="${th - 2}" rx="6" fill="var(--c${p})"/>
+<path d="M${x + 5} ${y + 1.5}H${-x - 5}" stroke="var(--l${p})" stroke-width="1.8" stroke-linecap="round"/>
+<rect class="fr" x="${x + 3.4}" y="${y + 3.6}" width="${tw - 6.8}" height="${th - 9}" rx="3.4" stroke="var(--k${p})"/>
+<text class="t2" y="${y + th / 2 - 1 + f2 * 0.36}" font-size="${f2}" fill="var(--k${p})"></text><text class="t1" y="${y + th / 2 - 1 + f1 * 0.36}" font-size="${f1}" fill="var(--k${p})"></text>
+<circle class="mv" cx="${-x - 5.2}" cy="${y + 5.6}" r="2.5" fill="var(--k${p})"/></g>`;
+      $('men').append(el);
+      men.push({ el, t1: el.querySelector('.t1'), t2: el.querySelector('.t2'), key: '' });
+    }
+  }
+  function put(id, x, y) { men[id].el.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)})`); }
+  // type ≥ 0 亮面；否则背面，label 为推断或手动标记
+  function face(id, type, label, moved, guess) {
+    const m = men[id], key = [type, label, moved, guess].join();
+    if (m.key === key) return;
+    m.key = key;
+    const c = m.el.classList, up = type >= 0;
+    c.toggle('up', up); c.toggle('dn', !up); c.toggle('moved', !!moved); c.toggle('guess', !!guess);
+    m.t2.textContent = up ? NAMES[type] : label || '';
+    m.t1.textContent = up ? CHARS[type] : label || '';
+    const four = B.np === 4, long = !up && label && label.length > 1;
+    m.t1.setAttribute('font-size', long ? (four ? 19 : 25) : four ? 27 : 32);
+    m.t2.setAttribute('font-size', up ? (four ? 22 : 30) : four ? 19 : 25);
+  }
+
+  // ================================================================ 推断标记
+  let know = null, odds = null;
+  const view = () => game.observe(0);
+  function tagOf(mask) { // 把可能兵种压缩成一两个字
+    const has = t => mask >> t & 1;
+    const list = []; for (let t = 0; t < 12; t++) if (has(t)) list.push(t);
+    if (list.length === 1) return CHARS[list[0]];
+    const rank = list.filter(t => t >= ENG);
+    if (!rank.length) return list.length === 2 && has(MINE) && has(BOMB) ? '雷炸' : '';
+    const lo = rank[0], hi = rank[rank.length - 1];
+    if (has(MINE) && !has(BOMB) && lo > ENG) return '雷?';
+    if (has(BOMB)) return lo === hi ? CHARS[lo] + '炸' : '';
+    if (lo === hi) return CHARS[lo];
+    if (hi === SI && lo > ENG) return '≥' + CHARS[lo];
+    if (hi < SI) return '≤' + CHARS[hi];
+    return '';
+  }
+  function computeOdds() {
+    if (odds) return odds;
+    const o = view(), k = know || J.deduce(o), s = new J.Sampler(o, k, J.makeRng(G.seed + o.ply)), M = 240;
+    const a = new Float64Array(o.types.length * 12);
+    for (let i = 0; i < M; i++) { const t = s.next(); for (let j = 0; j < t.length; j++) a[j * 12 + t[j]] += 1 / M; }
+    return (odds = a);
+  }
+
+  // ================================================================ 同步画面
+  function sync() {
+    if (phase === 'setup') {
+      men.forEach((m, id) => {
+        m.el.style.display = id < PER ? '' : 'none';
+        if (id < PER) { face(id, cfg.lay[id], '', false); put(id, nx(B.home(0, id)), ny(B.home(0, id))); }
+      });
+      return;
+    }
+    const all = phase === 'over' || watching, o = all ? null : view();
+    know = all ? null : J.deduce(o); odds = null;
+    const moved = know && know.moved;
+    for (let id = 0; id < game.n; id++) {
+      const n = game.pos[id], m = men[id];
+      m.el.style.display = n < 0 ? 'none' : '';
+      if (n < 0) continue;
+      const t = all ? game.type[id] : o.types[id];
+      let label = '', guess = false;
+      if (t < 0) {
+        if (marks[id] !== undefined) label = CHARS[marks[id]];
+        else if (cfg.infer && (know.kills[id] || know.attacks[id] || know.mask[id] === 1 << ENG)) { label = tagOf(know.mask[id]); guess = true; }
+      }
+      face(id, t, label, moved && moved[id], guess);
+      put(id, nx(n), ny(n));
+    }
+    drawMarks();
+    seats(); forces();
+  }
+
+  const mouse = matchMedia('(hover:hover) and (pointer:fine)');
+  function tip() { $('tip').textContent = sel >= 0 ? '再点一枚没变淡的棋子，和它互换' : mouse.matches ? '自己布阵：点两枚棋子互换，也可以直接拖' : '自己布阵：点两枚棋子互换位置'; }
+  function drawMarks() { // 上一步轨迹、选中与落点
+    let u = '', v = '';
+    if (phase === 'setup') tip();
+    if (hinted) news(); // 提示的虚线随重画消失，文字一起收起
+    if (last && phase !== 'setup') {
+      const c = `var(--c${last.p})`, z = last.path[last.path.length - 1], f = last.path[0], r = geo.th / 2 + 3;
+      u += `<path class="trail" d="${pathD(last.path)}" stroke="${c}"/><circle cx="${nx(f)}" cy="${ny(f)}" r="5" fill="${c}"/>`;
+      u += `<rect class="spot" x="${nx(z) - geo.tw / 2 - 3.500}" y="${ny(z) - r}" width="${geo.tw + 7}" height="${r * 2 + 2}" rx="8.500" stroke="${c}"/>`;
+    }
+    if (sel >= 0) {
+      const r = (n, cls) => `<rect class="${cls}" x="${nx(n) - geo.tw / 2 - 2.500}" y="${ny(n) - geo.th / 2 - 3.500}" width="${geo.tw + 5}" height="${geo.th + 6}" rx="8"/>`;
+      if (phase === 'setup') v += `<g transform="translate(0 -4)">${r(B.home(0, sel), 'ring')}</g>`; // 不能互换的棋子会变淡
+      else {
+        v += `<g transform="translate(0 -4)">${r(game.pos[sel], 'ring')}</g>`;
+        for (const n of targets.keys()) v += game.at[n] >= 0 ? r(n, 'hit') : `<circle class="aim" cx="${nx(n)}" cy="${ny(n)}" r="${B.np === 4 ? 6.500 : 8}"/>`;
+      }
+    }
+    $('under').innerHTML = u; $('over').innerHTML = v;
+    men.forEach((m, id) => {
+      m.el.classList.toggle('sel', id === sel);
+      m.el.classList.toggle('dim', phase === 'setup' && sel >= 0 && id !== sel && id < PER && !targets.has(id));
+    });
+  }
+
+  function seats() {
+    const four = np() === 4, box = $(four ? 'seats' : 'seats2');
+    $(four ? 'seats2' : 'seats').textContent = '';
+    if (phase === 'setup') { box.textContent = ''; return; }
+    const out = [];
+    for (const p of four ? [0, 1, 2, 3] : [1, 0]) {
+      let left = 0, siDead = false; // 司令阵亡是公开信息
+      for (let id = p * PER; id < p * PER + PER; id++) if (game.pos[id] >= 0) left++; else if (game.type[id] === SI) siDead = true;
+      const act = phase === 'play' && game.turn === p && !game.over, role = p === 0 ? '你' : mate(p) ? '盟友' : '对手';
+      out.push(`<div class="seat s${p}${act ? ' act' : ''}${game.alive[p] ? '' : ' out'}" style="--dot:var(--c${p})"><b>${COLOR[p]} ${role}</b><span class="n">${game.alive[p] ? `余 ${left} 子${siDead ? ' 司令已亡' : ''}` : '已出局'}</span><div class="pips">${Array.from({ length: PER }, (_, i) => `<i${i < left ? '' : ' class="x"'}></i>`).join('')}</div></div>`);
+    }
+    box.innerHTML = out.join('');
+  }
+  function forces() {
+    const n = new Array(12).fill(0);
+    for (let id = 0; id < PER; id++) if (game.pos[id] >= 0) n[game.type[id]]++;
+    $('force').innerHTML = [11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0].map(t => `<i class="${n[t] ? '' : 'dead'}" title="${NAMES[t]} 余 ${n[t]}">${CHARS[t]}<small>${n[t]}</small></i>`).join('');
+  }
+  function say(a, b, p = 0) {
+    $('sayA').textContent = a; $('say').style.setProperty('--dot', `var(--c${p})`);
+    if (b !== undefined) $('sayB').textContent = b;
+  }
+  let hinted = false; // 状态栏第二行正写着提示的说明
+  const nearDraw = () => { const n = game.alive.filter(Boolean).length, lim = game.drawLimit() - game.quiet; return lim <= 3 * n ? `再有 ${Math.ceil(lim / n)} 回合不碰子就判和` : ''; };
+  function news() { // 状态栏第二行回到平时的内容：临近判和先提醒，否则是最近一次碰子
+    hinted = false;
+    const types = view().types;
+    let t = nearDraw();
+    for (let i = events.length - 1; i >= 0 && !t; i--) t = (describe(events[i], types)[0] || [''])[0];
+    $('sayB').textContent = t || '点一枚棋子，再点要去的位置';
+  }
+  let flashT = 0;
+  function flash(t, ms = 1700) { const f = $('flash'); f.textContent = t; f.classList.add('on'); clearTimeout(flashT); flashT = setTimeout(() => f.classList.remove('on'), ms); }
+
+  // ================================================================ 战报
+  function describe(e, types) { // 返回 [文字, 是否要事]
+    const nm = id => { const p = (id / PER) | 0; return who(p) + (types[id] >= 0 ? NAMES[types[id]] : '一子'); };
+    const out = [];
+    if (e.res) {
+      const a = nm(e.a), d = nm(e.d);
+      if (e.flag >= 0) out.push([`${a} 扛下 ${who(e.flag)}军旗`, true]);
+      else out.push([e.res === WIN ? `${a} 吃掉 ${d}` : e.res === LOSE ? `${a} 碰 ${d}，阵亡` : `${a} 与 ${d} 同归于尽`, false]);
+    }
+    for (const p of e.si) out.push([`${who(p)}司令阵亡，军旗亮出`, true]);
+    for (const o of e.out) out.push([o.why === 'flag' ? `${who(o.p)}全军出局` : `${who(o.p)}无子可动，出局`, true]);
+    return out;
+  }
+  function addLog(e, i) {
+    const lines = describe(e, phase === 'over' ? game.type : view().types), box = $('log');
+    for (const [t, key] of lines) {
+      const li = document.createElement('li'), b = document.createElement('button'), n = document.createElement('em'), s = document.createElement('span');
+      n.textContent = i + 1; s.textContent = t; if (key) s.className = 'key';
+      b.append(n, s); b.onclick = () => { if (phase === 'over') { stopPlay(); show(i + 1); } ping(e.to); }; li.append(b); box.prepend(li);
+    }
+    if (lines.length) { const q = box.querySelector('.empty'); if (q) q.remove(); }
+    return lines;
+  }
+  function ping(n) { const c = document.createElementNS(NS, 'circle'); c.setAttribute('class', 'ring'); c.setAttribute('cx', nx(n)); c.setAttribute('cy', ny(n)); $('over').append(c); tween(900, t => { c.setAttribute('r', 46 - 26 * Math.min(1, t * 2)); c.style.opacity = t < 0.6 ? 1 : (1 - t) / 0.4; }).then(() => c.remove()); }
+
+  // ================================================================ 音效
+  let ac = null;
+  function snd(kind) {
+    if (!cfg.sound) return;
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      if (ac.state === 'suspended') ac.resume();
+      const t = ac.currentTime;
+      const tone = (f0, f1, at, len, vol, type = 'sine') => { const o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f0, t + at); o.frequency.exponentialRampToValueAtTime(f1, t + at + len); g.gain.setValueAtTime(vol, t + at); g.gain.exponentialRampToValueAtTime(0.001, t + at + len); o.connect(g).connect(ac.destination); o.start(t + at); o.stop(t + at + len); };
+      const noise = (at, len, vol, freq) => { const n = ac.sampleRate * len, b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n) ** 2; const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = b; f.type = 'lowpass'; f.frequency.value = freq; g.gain.value = vol; s.connect(f).connect(g).connect(ac.destination); s.start(t + at); };
+      if (kind === 'move') { tone(1500, 620, 0, 0.05, 0.12, 'triangle'); noise(0, 0.03, 0.12, 3500); }
+      if (kind === 'pick') tone(760, 980, 0, 0.05, 0.05, 'triangle');
+      if (kind === 'win') { noise(0, 0.12, 0.3, 1800); tone(330, 160, 0, 0.14, 0.16, 'triangle'); }
+      if (kind === 'lose') { noise(0, 0.1, 0.22, 900); tone(210, 90, 0, 0.2, 0.16, 'triangle'); }
+      if (kind === 'both') { noise(0, 0.42, 0.5, 700); tone(120, 38, 0, 0.4, 0.3); }
+      if (kind === 'flag') [523, 659, 784, 1047].forEach((f, i) => tone(f, f, i * 0.12, 0.22, 0.12, 'square'));
+      if (kind === 'down') [392, 330, 262].forEach((f, i) => tone(f, f * 0.97, i * 0.17, 0.28, 0.12, 'triangle'));
+    } catch { /* 无音频设备 */ }
+  }
+
+  // ================================================================ 动画
+  const PACE = [{ gap: 1000, k: 1.35 }, { gap: 520, k: 1 }, { gap: 90, k: 0.5 }];
+  const pace = () => watching ? PACE[2] : PACE[cfg.speed];
+  function polyline(path) {
+    const pts = [[nx(path[0]), ny(path[0])]];
+    for (let i = 1; i < path.length; i++) {
+      const a = path[i - 1], b = path[i];
+      if (isArc(a, b)) { const c = arcCtl(a, b), A = pts[pts.length - 1]; for (let t = 1; t <= 6; t++) { const u = t / 6, v = 1 - u; pts.push([v * v * A[0] + 2 * u * v * c[0] + u * u * nx(b), v * v * A[1] + 2 * u * v * c[1] + u * u * ny(b)]); } }
+      else pts.push([nx(b), ny(b)]);
+    }
+    const len = [0];
+    for (let i = 1; i < pts.length; i++) len.push(len[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+    return { pts, len, total: len[len.length - 1] };
+  }
+  async function slide(id, path) {
+    const L = polyline(path), k = pace().k, my = req;
+    $('men').append(men[id].el);
+    await tween((170 + Math.min(330, L.total * 0.75)) * k, t => {
+      if (my !== req) return; // 播放途中点了悔棋：别再挪这枚棋子
+      const e = t < 0.5 ? 2 * t * t : 1 - 2 * (1 - t) * (1 - t), d = e * L.total;
+      let i = 1; while (i < L.len.length - 1 && L.len[i] < d) i++;
+      const f = (d - L.len[i - 1]) / (L.len[i] - L.len[i - 1] || 1);
+      put(id, L.pts[i - 1][0] + (L.pts[i][0] - L.pts[i - 1][0]) * f, L.pts[i - 1][1] + (L.pts[i][1] - L.pts[i - 1][1]) * f);
+    });
+  }
+  function boom(n, big, p) {
+    const g = document.createElementNS(NS, 'g'), x = nx(n), y = ny(n), R = big ? 40 : 25;
+    g.innerHTML = `<circle class="boom" cx="${x}" cy="${y}" r="6" stroke="${big ? '#f2b705' : `var(--c${p})`}"/>` + Array.from({ length: big ? 9 : 6 }, (_, i) => { const a = i * 6.283 / (big ? 9 : 6) + 0.4; return `<path d="M0 -3L2.500 3H-2.500Z" data-a="${a}" fill="${i % 2 ? '#2b2b26' : big ? '#e2540f' : `var(--l${p})`}"/>`; }).join('');
+    $('over').append(g);
+    const c = g.firstChild, sh = [...g.querySelectorAll('path')];
+    tween((big ? 520 : 340) * pace().k, t => {
+      const e = 1 - (1 - t) * (1 - t);
+      c.setAttribute('r', 6 + R * e); g.style.opacity = 1 - t * t;
+      sh.forEach(s => s.setAttribute('transform', `translate(${x + Math.cos(+s.dataset.a) * R * 1.15 * e} ${y + Math.sin(+s.dataset.a) * R * 1.15 * e}) rotate(${t * 300})`));
+    }).then(() => g.remove());
+  }
+
+  // ================================================================ AI（后台线程；不支持时退回主线程）
+  const pending = new Map();
+  let worker = null, askId = 0;
+  function startWorker() {
+    const src = ['s-engine', 's-infer', 's-ai'].map(i => $(i).textContent).join('\n') +
+      '\nonmessage=e=>{const{id,obs,level,seed,scale}=e.data;try{postMessage({id,r:JQ.think(obs,level,seed,scale)})}catch(x){postMessage({id,err:String(x&&x.stack||x)})}};';
+    try {
+      worker = new Worker(URL.createObjectURL(new Blob([src], { type: 'text/javascript' })));
+      worker.onmessage = e => { const q = pending.get(e.data.id); if (!q) return; pending.delete(e.data.id); if (e.data.err) { console.error(e.data.err); q.local(); } else q.done(e.data.r); };
+      worker.onerror = () => { worker = null; for (const q of pending.values()) q.local(); pending.clear(); };
+    } catch { worker = null; }
+  }
+  function ask(obs, level) {
+    return new Promise(done => {
+      const id = ++askId, seed = (G.seed + obs.ply * 7919 + obs.me * 31) >>> 0;
+      const local = () => setTimeout(() => done(J.think(obs, level, seed, 0.5)), 30);
+      if (!worker) return local();
+      pending.set(id, { done, local });
+      worker.postMessage({ id, obs, level, seed, scale: watching ? 0.3 : 1 });
+    });
+  }
+  startWorker();
+  // 上一步的动画还在播，下一家 AI 就在后台开始想，减少等待
+  let ahead = null;
+  const levelOf = p => mate(p) ? G.ally : G.foe;
+  function prefetch() { ahead = worker && !game.over && game.turn !== 0 && game.alive[0] ? { ply: game.ply, run: ask(game.observe(game.turn), levelOf(game.turn)) } : null; }
+
+  // ================================================================ 对局流程
+  function begin() {
+    const rng = J.makeRng((Math.random() * 4294967296) >>> 0), lays = [cfg.lay.slice()];
+    for (let p = 1; p < cfg.np; p++) {
+      const lv = J.getBoard(cfg.np).team(p) === 0 ? cfg.ally : cfg.foe;
+      lays.push(lv === 1 ? J.randomLayout(rng) : J.makeLayout(rng, lv > 2));
+    }
+    G = { np: cfg.np, vis: cfg.np === 2 && cfg.vis === 'ally' ? 'dark' : cfg.vis, foe: cfg.foe, ally: cfg.ally, lays, seed: (rng() * 1e9) | 0 };
+    load([], {});
+    men.forEach((m, id) => { if (id >= PER && !calm.matches) m.el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, delay: 260 + (id % PER) * 14, fill: 'backwards' }); });
+    moveCam(camFull, 750);
+    snd('flag'); turn();
+  }
+  // 由开局信息与着法序列重建对局（悔棋、续局共用）
+  function load(ms, mk) {
+    req++; pending.clear(); ahead = null;
+    phase = 'play'; watching = false; busy = false; sel = -1; targets.clear(); last = null;
+    marks = mk; moves = []; events = [];
+    $('log').innerHTML = '<li class="empty">还没有碰子。</li>';
+    game = new J.Game({ np: G.np, vis: G.vis, layouts: G.lays, first: 0 });
+    if (B.np !== G.np) drawLand();
+    for (const [a, b] of ms) { const e = game.play(a, b); moves.push([a, b]); events.push(e); addLog(e, moves.length - 1); last = e; }
+    watching = !game.alive[0] && !game.over; // 我方已出局的存档，接着观战
+    layout(); sync(); news(); scrollTo(0, 0);
+  }
+  function layout() { // 切换各阶段显示哪些区块
+    const s = phase === 'setup';
+    $('app').className = phase + (np() === 4 ? ' four' : '');
+    $('board').classList.toggle('setup', s && np() === 4);
+    $('set').hidden = !s; $('say').hidden = s; $('play').hidden = s; $('play').style.display = s ? 'none' : 'contents';
+    $('acts').hidden = phase !== 'play'; $('replay').hidden = phase !== 'over'; $('forceBox').hidden = phase !== 'play';
+    hideInfo(); tip();
+  }
+  const persist = () => store.set('game', phase === 'play' && moves.length && !game.over ? { G, moves, marks } : null);
+
+  async function turn() {
+    if (phase !== 'play') return;
+    if (game.over) return finish();
+    seats();
+    const p = game.turn;
+    if (p === 0) {
+      busy = false; say('轮到你走', undefined, 0);
+      if (nearDraw()) news();
+      buttons(); return;
+    }
+    busy = true; buttons();
+    say(`${who(p)}思考中`, undefined, p);
+    const my = ++req, t0 = performance.now();
+    const r = await (ahead && ahead.ply === game.ply ? ahead.run : ask(game.observe(p), levelOf(p)));
+    const rest = pace().gap - (performance.now() - t0);
+    if (rest > 0) await wait(rest);
+    if (my !== req || phase !== 'play') return;
+    await act(r.from, r.to, my);
+  }
+  async function act(from, to, my) {
+    busy = true; sel = -1; targets.clear(); hideInfo(); news();
+    const id = game.at[from], foe = game.at[to], e = game.play(from, to);
+    moves.push([from, to]); events.push(e); last = null; drawMarks(); $('over').innerHTML = '';
+    persist(); buttons(); prefetch();
+    await slide(id, e.path);
+    if (my !== req) return;
+    if (e.res) {
+      const big = e.res === BOTH;
+      snd(e.res === BOTH ? 'both' : (e.res === WIN) === mate(e.p) ? 'win' : 'lose');
+      boom(to, big, e.res === WIN ? (foe / PER) | 0 : e.p);
+    } else snd('move');
+    last = e; sync();
+    const lines = addLog(e, moves.length - 1), keys = lines.filter(l => l[1]);
+    if (lines.length) { $('sayB').textContent = lines[0][0]; $('live').textContent = lines.map(l => l[0]).join('。'); }
+    if (keys.length) {
+      if (e.flag >= 0 || e.out.length) snd(mate(e.out[0].p) ? 'down' : 'flag');
+      flash(keys[keys.length - 1][0]);
+      if (!watching) await wait(900);
+    }
+    if (my !== req) return;
+    if (!game.over && !game.alive[0] && !watching && e.out.some(o => o.p === 0)) return fallen();
+    turn();
+  }
+  function commit(to) { const my = ++req; act(game.pos[sel], to, my); }
+
+  function fallen() { // 我方出局，盟友仍在
+    ask3('我方出局', '盟友还在战斗。接下来所有棋子会亮开，可以继续看完这一局。', [
+      ['看完这局', () => { watching = true; sync(); turn(); }], ['结束', () => finish('resign')]]);
+  }
+  // ---- 本机战绩：按棋盘、明暗、对手难度分别记 [胜, 负, 和]
+  const recKey = c => [c.np, c.vis, c.foe].join('-');
+  const recText = c => { const r = store.get('rec', {})[recKey(c)]; return r ? `本机战绩：${r[0]} 胜 ${r[1]} 负${r[2] ? ` ${r[2]} 和` : ''}` : ''; };
+  function record(c, k) { const all = store.get('rec', {}), r = all[recKey(c)] || [0, 0, 0]; r[k]++; all[recKey(c)] = r; store.set('rec', all); }
+
+  function finish(why) {
+    phase = 'over'; req++; busy = false; sel = -1;
+    const o = why ? { winner: 1, why } : game.over;
+    game.over = game.over || o;
+    persist(); layout(); sync(); prepReplay();
+    if (events.some(e => e.res)) { $('log').textContent = ''; events.forEach(addLog); } // 终局后战报写明兵种，点一条跳到那一步
+    const win = o.winner === 0, draw = o.winner < 0;
+    say(draw ? '和棋' : win ? '你赢了' : '你输了', '所有棋子已亮开，可拖动进度条复盘', 0);
+    snd(win ? 'flag' : draw ? 'move' : 'down');
+    $('endT').textContent = draw ? '握手言和' : win ? '大获全胜' : '功败垂成';
+    const l = events[events.length - 1], lastP = l && l.out.length ? l.out[l.out.length - 1].p : -1;
+    $('endP').textContent = why === 'resign' ? '你结束了这一局。' : draw ? `连续 ${J.DRAW_ROUNDS} 回合无人碰子，判和。` : o.why === 'flag' ? `${who(lastP)}军旗被扛，胜负已分。` : `${who(lastP)}无子可动，胜负已分。`;
+    if (!why || moves.length >= 6 * np()) record(G, win ? 0 : draw ? 2 : 1); // 刚开局就退出不算输
+    const vs = `${np() === 4 ? '四人' : '双人'}${{ dark: '暗棋', ally: '双明', open: np() === 4 ? '全明' : '明棋' }[G.vis]}，对手${J.LEVELS[G.foe].name}`, rec = recText(G);
+    $('endR').textContent = rec ? `${vs}。${rec}` : '';
+    let left = 0, hits = 0;
+    for (let id = 0; id < PER; id++) if (game.pos[id] >= 0) left++;
+    for (const e of events) if (e.res && ((e.a < PER && e.res !== LOSE) || (e.d < PER && e.res !== WIN))) hits++;
+    $('stat').innerHTML = [[Math.ceil(moves.length / np()), '回合'], [hits, '消灭敌子'], [left, '你的余子']].map(([a, b]) => `<div><b>${a}</b><span>${b}</span></div>`).join('');
+    setTimeout(() => { if (phase === 'over' && !$('dEnd').open) $('dEnd').showModal(); }, why ? 0 : 900);
+  }
+  function toSetup() {
+    phase = 'setup'; req++; pending.clear(); ahead = null; game = null; G = null; sel = -1; targets.clear(); last = null; stopPlay();
+    persist(); zoomed(false); drawLand(); layout(); options(); sync(); seats(); setCam(camFull); moveCam(homeCam(), 500); scrollTo(0, 0);
+  }
+  function buttons() {
+    const mine = phase === 'play' && !busy && game.turn === 0;
+    $('bHint').disabled = !mine || !game.alive[0];
+    $('bUndo').disabled = phase !== 'play' || !events.some(e => e.p === 0) || (busy && game.turn === 0);
+  }
+
+  // ---- 悔棋：退到我方上一次行棋之前
+  $('bUndo').onclick = () => {
+    let i = events.length - 1;
+    while (i >= 0 && events[i].p !== 0) i--;
+    if (i < 0) return;
+    load(moves.slice(0, i), marks); persist(); say('轮到你走', '已退回到你上一步之前', 0); turn();
+  };
+  $('bHint').onclick = async () => {
+    const my = ++req; busy = true; buttons(); sel = -1; targets.clear(); drawMarks();
+    say('参谋推演中', '');
+    const r = await ask(game.observe(0), 4);
+    if (my !== req || phase !== 'play') return;
+    busy = false; buttons();
+    const id = game.at[r.from], path = game.movesFrom(r.from).get(r.to);
+    select(id);
+    $('over').insertAdjacentHTML('beforeend', `<path class="tip" d="${pathD(path)}"/>`);
+    say('轮到你走', `建议用${NAMES[game.type[id]]}${game.at[r.to] >= 0 ? '去碰' + who((game.at[r.to] / PER) | 0) + '这枚棋子' : '走到虚线所指的位置'}`);
+    hinted = true;
+  };
+  $('bQuit').onclick = () => ask3('结束这一局？', '结束后算认输，可以亮开所有棋子复盘。', [['继续下', () => {}], ['认输结束', () => finish('resign')]]);
+
+  function ask3(t, p, bs) {
+    $('askT').textContent = t; $('askP').textContent = p; $('askB').textContent = '';
+    for (const [name, fn] of bs) { const b = document.createElement('button'); b.className = 'btn'; b.textContent = name; b.onclick = () => { picked = fn; $('dAsk').close(); }; $('askB').append(b); }
+    let picked = bs[0][1];
+    $('dAsk').onclose = () => picked();
+    $('dAsk').showModal();
+  }
+
+  // ================================================================ 复盘
+  let frames = [], at = 0, playing = 0;
+  function prepReplay() {
+    const g = new J.Game({ np: G.np, vis: 'open', layouts: G.lays, first: 0 });
+    frames = [{ pos: g.pos.slice(), alive: g.alive.slice(), e: null }];
+    for (const [a, b] of moves) { const e = g.play(a, b); frames.push({ pos: g.pos.slice(), alive: g.alive.slice(), e }); }
+    at = frames.length - 1; $('rBar').max = at; $('rBar').value = at;
+  }
+  function show(k) {
+    at = Math.max(0, Math.min(frames.length - 1, k)); $('rBar').value = at;
+    const f = frames[at];
+    game.pos.set(f.pos); game.alive = f.alive.slice(); game.at.fill(-1);
+    for (let i = 0; i < game.n; i++) if (game.pos[i] >= 0) game.at[game.pos[i]] = i;
+    last = f.e; sync();
+    say(`第 ${at} / ${frames.length - 1} 步`, f.e ? describe(f.e, game.type).map(l => l[0]).join('；') || `${who(f.e.p)}${NAMES[game.type[f.e.a]]} 行进` : '开局布阵', f.e ? f.e.p : 0);
+  }
+  const stopPlay = () => { clearInterval(playing); playing = 0; $('rPlay').textContent = '播放'; };
+  $('rBar').oninput = e => { stopPlay(); show(+e.target.value); };
+  $('rPrev').onclick = () => { stopPlay(); show(at - 1); };
+  $('rNext').onclick = () => { stopPlay(); show(at + 1); };
+  $('rPlay').onclick = () => {
+    if (playing) return stopPlay();
+    if (at >= frames.length - 1) show(0);
+    $('rPlay').textContent = '暂停';
+    playing = setInterval(() => { if (at >= frames.length - 1) return stopPlay(); show(at + 1); if (last.res) { snd(last.res === BOTH ? 'both' : 'win'); boom(last.to, last.res === BOTH, last.p); } }, 520);
+  };
+  $('rExit').onclick = $('eAgain').onclick = () => { $('dEnd').close(); toSetup(); };
+  $('eReplay').onclick = () => { $('dEnd').close(); show(0); };
+
+  // ================================================================ 棋子情报
+  let infoId = -1, infoAt = 0;
+  function hideInfo() { $('info').hidden = true; infoId = -1; const q = document.querySelector('.look'); if (q) q.remove(); }
+  function showInfo(id) {
+    const p = (id / PER) | 0, o = view(), t = o.types[id], el = $('info');
+    infoId = id;
+    el.style.setProperty('--dot', `var(--c${p})`);
+    let h = `<b>${who(p)}${t >= 0 ? NAMES[t] : '暗子'}</b>`;
+    if (t < 0) {
+      const a = computeOdds(), list = [];
+      for (let q = 0; q < 12; q++) if (a[id * 12 + q] > 0.004) list.push([a[id * 12 + q], q]);
+      list.sort((x, y) => y[0] - x[0]);
+      h += `<span>${know.moved[id] ? '动过，不会是地雷或军旗' : '还没动过'}${know.kills[id] ? `，已吃 ${know.kills[id]} 子` : ''}</span>`;
+      h += `<div class="odds">${list.slice(0, 5).map(([v, q]) => `<div><span>${NAMES[q]}</span><i style="width:${(100 * v / list[0][0]).toFixed(0)}%"></i><em>${Math.max(1, Math.round(v * 100))}%</em></div>`).join('')}</div>`;
+      h += `<div id="marks">${[11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0].map(q => `<button data-t="${q}" class="${marks[id] === q ? 'on' : ''}">${CHARS[q]}</button>`).join('')}<button data-t="-1" style="grid-column:span 2">清除</button></div>`;
+    } else if (p === 0) h += `<span>${t === FLAG || t === MINE ? NAMES[t] + '不能移动。' : B.hq[game.pos[id]] ? '进了大本营，不能再动。' : '四面被堵，暂时走不了。'}</span>`;
+    el.innerHTML = h; el.hidden = false; infoAt = performance.now();
+    $('over').insertAdjacentHTML('beforeend', `<rect class="ring look" x="${nx(game.pos[id]) - geo.tw / 2 - 2.5}" y="${ny(game.pos[id]) - geo.th / 2 - 3.5}" width="${geo.tw + 5}" height="${geo.th + 6}" rx="8"/>`); // 圈出正在查看的棋子
+    // 贴着棋子放，出界则换边
+    const r = svg.getBoundingClientRect(), s = r.width / cam.w, x = (nx(game.pos[id]) - cam.x) * s, y = (ny(game.pos[id]) - cam.y) * s;
+    const w = el.offsetWidth, q = el.offsetHeight, half = geo.th * s / 2 + 8;
+    el.style.left = Math.max(4, Math.min(r.width - w - 4, x - w / 2)) + 'px';
+    const below = y + half + q < r.height, above = y - half - q > 4, spill = getComputedStyle($('side')).display === 'contents' && !$('board').classList.contains('zoomed'); // 竖屏时棋盘矮，宁可伸到棋盘下方也别盖住这枚棋子
+    el.style.top = (below || (!above && spill) ? y + half : Math.max(4, y - half - q)) + 'px';
+  }
+  $('info').onclick = e => {
+    const b = e.target.closest('[data-t]'); if (!b || performance.now() - infoAt < 300) return; // 刚弹出时的点击多半是点棋子的余波
+    const t = +b.dataset.t;
+    if (t < 0 || marks[infoId] === t) delete marks[infoId]; else marks[infoId] = t;
+    persist(); hideInfo(); sync();
+  };
+
+  // ================================================================ 点按与拖动
+  function local(ev) {
+    const r = svg.getBoundingClientRect(), s = Math.min(r.width / cam.w, r.height / cam.h);
+    return [cam.x + (ev.clientX - r.left - (r.width - cam.w * s) / 2) / s, cam.y + (ev.clientY - r.top - (r.height - cam.h * s) / 2) / s, s];
+  }
+  function near(x, y, ok, max = 1.25) { // 以半格为单位取最近节点，手指点偏一点也能命中
+    let b = -1, bd = max;
+    for (let n = 0; n < B.N; n++) { const d = Math.hypot((nx(n) - x) / (geo.cw / 2), (ny(n) - y) / (geo.ch / 2)); if (d < bd && ok(n)) { bd = d; b = n; } }
+    return b;
+  }
+  function select(id) {
+    sel = id; targets = new Map();
+    if (id >= 0) {
+      if (phase === 'setup') { for (let k = 0; k < PER; k++) if (cfg.lay[k] !== cfg.lay[id] && J.slotAllows(k, cfg.lay[id]) && J.slotAllows(id, cfg.lay[k])) targets.set(k, 1); }
+      else targets = game.movesFrom(game.pos[id]);
+      snd('pick');
+    }
+    drawMarks();
+  }
+  function swap(a, b) {
+    [cfg.lay[a], cfg.lay[b]] = [cfg.lay[b], cfg.lay[a]]; saveCfg();
+    sel = -1; targets.clear(); snd('move'); sync(); drawMarks(); formChips();
+  }
+  const slotAt = (x, y, ok) => { const n = near(x, y, n => B.nodes[n].p === 0 && !B.camp[n]); if (n < 0) return -1; const { r, c } = B.nodes[n], k = SLOTS.findIndex(q => q[0] === r && q[1] === c); return !ok || ok(k) ? k : -1; };
+  const canPlay = () => phase === 'play' && !busy && game.turn === 0 && !game.over;
+  const ownPiece = n => game.at[n] >= 0 && game.at[n] < PER && game.movesFrom(n).size > 0;
+
+  function tap(x, y) {
+    const open = !$('info').hidden; hideInfo();
+    if (phase === 'setup') {
+      const k = slotAt(x, y);
+      if (k < 0 || k === sel) return select(-1);
+      if (sel >= 0 && targets.has(k)) return swap(sel, k);
+      return select(k);
+    }
+    if (canPlay()) {
+      if (sel >= 0) { const t = near(x, y, n => targets.has(n)); if (t >= 0) return commit(t); }
+      const o = near(x, y, ownPiece);
+      if (o >= 0) return select(game.at[o] === sel ? -1 : game.at[o]);
+    }
+    if (sel >= 0) select(-1);
+    const n = near(x, y, m => game && game.at[m] >= 0, 1);
+    if (n >= 0 && !open && phase === 'play' && !watching && (game.at[n] >= PER || canPlay())) { const id = game.at[n]; if (id < PER || view().types[id] < 0) showInfo(id); }
+  }
+
+  const fingers = new Map();
+  let drag = null;
+  svg.addEventListener('pointerdown', e => {
+    if (e.button) return;
+    const [x, y] = local(e);
+    if (e.isPrimary) fingers.clear(); // 清掉可能残留的触点，免得单指被当成双指
+    fingers.set(e.pointerId, [e.clientX, e.clientY]);
+    if (fingers.size === 2 && phase !== 'setup') { // 双指缩放
+      const [a, b] = [...fingers.values()]; drag = { pinch: Math.hypot(a[0] - b[0], a[1] - b[1]), cam: { ...cam }, mid: [x, y] }; return;
+    }
+    drag = { x: e.clientX, y: e.clientY, bx: x, by: y, cam: { ...cam }, moved: false, id: -1 };
+    if (e.pointerType === 'mouse') { // 鼠标可直接拖动棋子
+      if (phase === 'setup') { const k = slotAt(x, y); if (k >= 0 && near(x, y, () => true, 1) >= 0) drag.id = k; }
+      else if (canPlay()) { const n = near(x, y, ownPiece, 1); if (n >= 0) drag.id = game.at[n]; }
+    }
+  });
+  svg.addEventListener('pointermove', e => {
+    if (!drag) return;
+    if (fingers.has(e.pointerId)) fingers.set(e.pointerId, [e.clientX, e.clientY]);
+    if (drag.pinch) {
+      if (fingers.size < 2) return;
+      const [a, b] = [...fingers.values()], k = Math.hypot(a[0] - b[0], a[1] - b[1]) / drag.pinch, c = drag.cam, w = c.w / k;
+      const fx = (drag.mid[0] - c.x) / c.w, fy = (drag.mid[1] - c.y) / c.h;
+      const n = clampCam({ x: drag.mid[0] - fx * w, y: drag.mid[1] - fy * w * c.h / c.w, w, h: 1 });
+      zoomed(n.w < camFull.w * 0.97); setCam(n); return;
+    }
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (!drag.moved && Math.hypot(dx, dy) < 7) return;
+    if (!drag.moved) { drag.moved = true; hideInfo(); try { svg.setPointerCapture(e.pointerId); } catch { /* 已松手 */ } if (drag.id >= 0) { select(drag.id); $('men').append(men[drag.id].el); } }
+    const [x, y, s] = local(e);
+    if (drag.id >= 0) put(drag.id, x, y);
+    else if ($('board').classList.contains('zoomed')) setCam(clampCam({ ...drag.cam, x: drag.cam.x - dx / s, y: drag.cam.y - dy / s }));
+  });
+  const up = e => {
+    fingers.delete(e.pointerId);
+    const d = drag;
+    if (!d || d.pinch) { if (!fingers.size) drag = null; return; }
+    drag = null;
+    if (e.type === 'pointercancel') { if (d.id >= 0 && d.moved) { select(-1); sync(); } return; }
+    const [x, y] = local(e);
+    if (!d.moved) return tap(x, y);
+    if (d.id < 0) return;
+    if (phase === 'setup') { const k = slotAt(x, y, q => targets.has(q)); if (k >= 0) return swap(d.id, k); }
+    else if (canPlay()) { const t = near(x, y, n => targets.has(n), 1.1); if (t >= 0) { put(d.id, nx(game.pos[d.id]), ny(game.pos[d.id])); return commit(t); } }
+    sync(); drawMarks();
+  };
+  svg.addEventListener('pointerup', up); svg.addEventListener('pointercancel', up);
+  svg.addEventListener('touchend', e => { if (e.cancelable) e.preventDefault(); }, { passive: false }); // 不要再补发一次鼠标点击
+  addEventListener('keydown', e => {
+    if (document.querySelector('dialog[open]') || /INPUT/.test(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === 'Escape') { hideInfo(); if (sel >= 0) select(-1); }
+    if (phase === 'play' && e.key === 'h' && !$('bHint').disabled) $('bHint').click();
+    if (phase === 'play' && e.key === 'u' && !$('bUndo').disabled) $('bUndo').click();
+    if (phase === 'over' && e.key === 'ArrowLeft') $('rPrev').click();
+    if (phase === 'over' && e.key === 'ArrowRight') $('rNext').click();
+  });
+
+  // ================================================================ 设置面板
+  function seg(id, items, val, set) {
+    const box = $(id); box.textContent = '';
+    for (const [v, name] of items) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.textContent = name; b.setAttribute('aria-pressed', v === val); b.dataset.v = v;
+      b.onclick = () => { set(v); saveCfg(); for (const q of box.children) q.setAttribute('aria-pressed', q === b); };
+      box.append(b);
+    }
+  }
+  const NOTE = {
+    4: { dark: '只看得见自己的棋子，盟友的也要猜。', ally: '你和盟友互相看得见，敌方两家的棋子要猜。', open: '四家棋子全部亮开，纯拼算路。' },
+    2: { dark: '只看得见自己的棋子。', open: '双方棋子全部亮开，纯拼算路。' },
+  };
+  function options() {
+    const lv = J.LEVELS.slice(1).map((l, i) => [i + 1, l.name]);
+    seg('oNp', [[4, '四人 2 对 2'], [2, '双人对决']], cfg.np, v => { if (cfg.np === v) return; cfg.np = v; if (v === 2 && cfg.vis === 'ally') cfg.vis = 'dark'; sel = -1; targets.clear(); drawLand(); sync(); setCam(homeCam()); layout(); visOpts(); });
+    seg('oFoe', lv, cfg.foe, v => { cfg.foe = v; recNote(); });
+    seg('oAlly', lv, cfg.ally, v => { cfg.ally = v; });
+    seg('oSpeed', [[0, '慢'], [1, '标准'], [2, '快']], cfg.speed, v => { cfg.speed = v; });
+    seg('oInfer', [[1, '开'], [0, '关']], cfg.infer, v => { cfg.infer = v; if (phase === 'play') sync(); });
+    seg('oSound', [[1, '开'], [0, '关']], cfg.sound, v => { cfg.sound = v; });
+    visOpts(); formChips();
+    $('bResume').hidden = !store.get('game', null);
+  }
+  function recNote() { const t = recText(cfg); $('foeNote').textContent = t; $('foeNote').hidden = !t; }
+  function visOpts() {
+    const items = cfg.np === 4 ? [['dark', '暗棋'], ['ally', '双明'], ['open', '全明']] : [['dark', '暗棋'], ['open', '明棋']];
+    const note = () => { $('visNote').textContent = NOTE[cfg.np][cfg.vis]; recNote(); };
+    seg('oVis', items, cfg.vis, v => { cfg.vis = v; note(); });
+    note(); $('allyBox').hidden = cfg.np !== 4;
+  }
+  const SHOWN = ['三角雷', '双炸护帅', '快攻', '藏锋', '两翼齐飞', '稳守反击'];
+  function formChips() {
+    const box = $('oForm'), same = t => t && t.every((x, i) => x === cfg.lay[i]);
+    box.textContent = '';
+    const add = (name, fn, on) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = name; if (on) b.className = 'on'; b.onclick = () => { fn(); saveCfg(); sel = -1; targets.clear(); snd('move'); sync(); drawMarks(); formChips(); }; box.append(b); };
+    for (const n of SHOWN) { const f = J.FORMATIONS.find(q => q.name === n); add(n, () => { cfg.lay = f.types.slice(); }, same(f.types) || same(J.mirrorLayout(f.types))); }
+    add('随机', () => { cfg.lay = J.makeLayout(Math.random); });
+    add('左右对调', () => { cfg.lay = J.mirrorLayout(cfg.lay); });
+    if (cfg.mine) add('我的阵型', () => { cfg.lay = cfg.mine.slice(); }, same(cfg.mine));
+    if (!same(cfg.mine)) add('存为我的阵型', () => { cfg.mine = cfg.lay.slice(); });
+  }
+  $('bGo').onclick = begin;
+  const resume = s => { try { G = s.G; drawLand(); load(s.moves, s.marks || {}); setCam(camFull); turn(); return true; } catch (x) { console.error(x); store.set('game', null); G = null; toSetup(); return false; } };
+  $('bResume').onclick = () => { const s = store.get('game', null); if (s) resume(s); };
+  $('bRules').onclick = () => { $('dRules').showModal(); $('dRules').scrollTop = 0; };
+  $('bOpts').onclick = () => $('dOpts').showModal();
+  document.querySelectorAll('[data-close]').forEach(b => { b.onclick = () => b.closest('dialog').close(); });
+  document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d && d.id !== 'dAsk') d.close(); }));
+  $('order').innerHTML = [11, 10, 9, 8, 7, 6, 5, 4, 3].map(t => `<span>${NAMES[t]}</span>`).join('');
+
+  function start(d) {
+    drawLand(); layout(); options(); sync(); seats(); setCam(homeCam());
+    if (d && d.G) resume(d);
+  }
+  // 装成桌面应用：只有 Claude 桌面端提供；在浏览器或离线文件里没有这个接口，按钮不出现
+  async function icon() {
+    await document.fonts.load('400 160px "JQ Title"', '军').catch(() => {});
+    const c = document.createElement('canvas'), g = c.getContext('2d'); c.width = c.height = 256;
+    const box = (x, y, w, h, r, fill) => { g.beginPath(); g.roundRect(x, y, w, h, r); g.fillStyle = fill; g.fill(); };
+    box(8, 8, 240, 240, 54, '#1f4794'); box(20, 20, 216, 216, 43, '#f6f6f0');
+    box(42, 48, 172, 168, 26, '#861a0c'); box(42, 44, 172, 158, 26, '#c6301d');
+    g.strokeStyle = '#fff8eec0'; g.lineWidth = 4; g.beginPath(); g.roundRect(54, 56, 148, 134, 16); g.stroke();
+    g.fillStyle = '#fff8ee'; g.font = '400 128px "JQ Title",sans-serif'; g.textAlign = 'center'; g.fillText('军', 128, 170);
+    return c.toDataURL('image/png');
+  }
+  async function desktop() {
+    const d = window.claude && window.claude.use && await window.claude.use('desktop');
+    if (!d) return;
+    if (d.app) { // 已经在桌面应用自己的窗口里
+      d.window.setOptions({ width: 1240, height: 860, minWidth: 380, minHeight: 640 }).catch(() => {});
+      await d.app.dock.setIcon(await icon());
+    } else if (d.install && await d.install.state() === 'available') {
+      $('bApp').hidden = false;
+      $('bApp').onclick = () => d.install.request().then(s => { if (s === 'installed') $('bApp').hidden = true; }).catch(() => {});
+    }
+  }
+  desktop().catch(() => {});
+
+  // 页面更新后自动接回正在下的棋
+  const hot = window.claude && window.claude.hot;
+  if (hot && hot.snapshot) hot.snapshot(() => phase === 'play' && moves.length ? { G, moves, marks } : {});
+  if (hot && hot.ready) hot.ready(start); else start(hot && hot.data || {});
+}
+</script>
+</body>
+</html>
